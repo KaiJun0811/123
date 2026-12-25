@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1b1633">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>亮晶晶交換日記</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1b1633;--card:#2a2250;--ink:#f4efff;--mute:#a79fd0;--line:#0d0a1f;--accent:#9d7bff;--on:#14102b;--gold:#ffd84a;--ok:#5be3a1;--soft:#3a3070;--chk:#241d47}
+[data-theme=cream]{--bg:#fff3d6;--card:#fffdf4;--ink:#3b2f2f;--mute:#8a7568;--line:#3b2f2f;--accent:#ef6c4d;--on:#fff;--gold:#d99a00;--ok:#2e9e6b;--soft:#ffe3a8;--chk:#fff0c9}
+[data-theme=mint]{--bg:#d6f3df;--card:#f3fff6;--ink:#1c3a2b;--mute:#5d8570;--line:#1c3a2b;--accent:#2fa36b;--on:#fff;--gold:#c99200;--ok:#1f8a58;--soft:#bfe9cd;--chk:#e3f8ea}
+[data-theme=ocean]{--bg:#d3ebfb;--card:#f1faff;--ink:#12324d;--mute:#5a7d99;--line:#12324d;--accent:#2f7de1;--on:#fff;--gold:#c98f00;--ok:#168a63;--soft:#b9dcf5;--chk:#e0f1fc}
+[data-theme=sakura]{--bg:#ffdfeb;--card:#fff7fa;--ink:#5a2742;--mute:#95667f;--line:#5a2742;--accent:#e84f93;--on:#fff;--gold:#c98400;--ok:#1f946a;--soft:#ffc7dc;--chk:#ffe9f1}
+[data-theme=handheld]{--bg:#9bbc0f;--card:#bcd44a;--ink:#0f380f;--mute:#306230;--line:#0f380f;--accent:#306230;--on:#cfe46a;--gold:#0f380f;--ok:#0f380f;--soft:#8bac0f;--chk:#a9c72a}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;color:var(--ink);font:16px/1.5 "DotGothic16","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;background-color:var(--bg);background-image:linear-gradient(45deg,var(--chk) 25%,transparent 25%,transparent 75%,var(--chk) 75%),linear-gradient(45deg,var(--chk) 25%,transparent 25%,transparent 75%,var(--chk) 75%);background-size:24px 24px;background-position:0 0,12px 12px}
+button,input,select{font:inherit;color:inherit;border-radius:0}button{cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.ic{width:1.25em;height:1.25em;flex:none;vertical-align:-.2em}
+.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:4px solid var(--line);padding:10px 12px 0}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.brand h1{margin:0;font-size:20px;letter-spacing:1px;text-shadow:2px 2px 0 var(--soft)}
+.brand .ic{color:var(--gold);width:26px;height:26px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tab{display:flex;align-items:center;justify-content:center;gap:6px;border:3px solid var(--line);border-bottom:0;background:var(--soft);color:var(--mute);padding:6px 4px 5px}
+.tab[aria-selected=true]{background:var(--accent);color:var(--on);padding-bottom:8px;margin-bottom:-4px}
+main{max-width:640px;margin:0 auto;padding:16px 12px 90px}
+.box{background:var(--card);border:3px solid var(--line);box-shadow:0 5px 0 var(--line);padding:12px}
+.btn{border:3px solid var(--line);background:var(--accent);color:var(--on);padding:10px 12px;box-shadow:0 4px 0 var(--line);font-weight:700;letter-spacing:1px}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.inp{width:100%;min-width:0;border:3px solid var(--line);background:var(--bg);padding:8px 10px}
+.x{flex:none;border:0;background:none;color:var(--mute);width:34px;height:34px;font-size:16px}
+.av{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--soft);border:3px solid var(--line);color:var(--mute);font-size:11px;line-height:1;overflow:hidden}
+.av.s{width:38px;height:38px}.av.m{width:48px;height:48px}.av.l{width:84px;height:84px;font-size:13px;gap:4px}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.av .ic{color:var(--gold)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border:3px solid var(--line);padding:6px 14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:92vw;z-index:9}
+</style>
+<header class="top">
+  <div class="brand"><span id="logo"></span><h1>亮晶晶交換日記</h1></div>
+  <div class="tabs" role="tablist">
+    <button class="tab" id="tab-cal" role="tab" aria-selected="true" type="button"><i data-ic="cal"></i>日曆</button>
+    <button class="tab" id="tab-shiny" role="tab" aria-selected="false" type="button"><i data-ic="gem"></i>亮晶晶</button>
+    <button class="tab" id="tab-set" role="tab" aria-selected="false" type="button"><i data-ic="cog"></i>設定</button>
+  </div>
+</header>
+<main>
+
+<section id="view-cal">
+<style>
+.todaybar{background:var(--accent);color:var(--on);border:3px solid var(--line);box-shadow:0 5px 0 var(--line);padding:10px 12px;margin-bottom:16px;cursor:pointer}
+.todaybar small{display:block;opacity:.9}
+.monthbar{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.monthbar h2{flex:1;margin:0;font-size:18px;text-align:center}
+.nb{border:3px solid var(--line);background:var(--card);min-width:40px;height:40px;font-size:18px;box-shadow:0 3px 0 var(--line)}
+.nb:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.nb.t{font-size:14px;padding:0 8px}
+.wk,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.wk div{text-align:center;font-size:12px;color:var(--mute);padding:4px 0}
+.cell{min-width:0;min-height:68px;border:2px solid var(--line);background:var(--card);padding:3px 2px;display:flex;flex-direction:column;align-items:stretch;gap:1px;text-align:center}
+.cell .num{font-size:13px}
+.cell.today .num{background:var(--accent);color:var(--on);width:24px;margin:0 auto}
+.cell.sel{outline:3px solid var(--gold);outline-offset:-1px}
+.cell.alldone{background:var(--soft)}
+.chip{display:block;font-size:10px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--soft);padding:0 2px}
+.chip.done{text-decoration:line-through;color:var(--ok)}
+.more{font-size:10px;color:var(--mute)}
+.day{margin-top:18px}
+.day h3{margin:0 0 10px;font-size:17px}
+.day ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.item{display:flex;align-items:center;gap:8px;border:3px solid var(--line);padding:6px 8px;background:var(--bg)}
+.item.done{background:var(--soft)}
+.item.done .txt b{text-decoration:line-through;color:var(--mute)}
+.tick{flex:none;width:34px;height:34px;border:3px solid var(--line);background:var(--card);font-weight:800;font-size:18px;color:var(--on);line-height:1}
+.item.done .tick{background:var(--ok)}
+.txt{flex:1;min-width:0;overflow-wrap:anywhere}
+.pk{color:var(--accent)}.note{font-size:13px;color:var(--mute)}
+.empty{color:var(--mute);font-size:14px;padding:6px 2px}
+.form{display:grid;gap:8px;border-top:3px dashed var(--line);padding-top:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rep{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.rep input{width:72px}
+.pbox{display:flex;flex-wrap:wrap;gap:6px}
+.pbox:empty{display:none}
+.pv{display:flex;align-items:center;gap:8px;border:3px solid var(--ok);padding:4px 8px 4px 4px;background:var(--bg);width:100%}
+.pv small{color:var(--mute)}
+.sg{border:2px solid var(--line);background:var(--soft);padding:2px 8px;font-size:14px}
+</style>
+  <div class="todaybar" id="todayBar" role="button" tabindex="0"></div>
+  <div class="monthbar">
+    <button class="nb" id="prev" type="button" aria-label="上一頁">‹</button>
+    <h2 id="monthTitle"></h2>
+    <button class="nb" id="next" type="button" aria-label="下一頁">›</button>
+    <button class="nb t" id="goToday" type="button">今天</button>
+  </div>
+  <div class="vseg"><button type="button" id="vWeek">週</button><button type="button" id="vMonth">月</button></div>
+  <div class="wk" id="wkHead"><div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div></div>
+  <div class="grid" id="grid"></div>
+
+  <div class="box day" id="dayPanel">
+    <h3 id="dayTitle"></h3>
+    <div id="dayExtra"></div>
+    <ul id="list"></ul>
+    <form class="form" id="addForm" autocomplete="off">
+      <input class="inp" id="friend" placeholder="要跟誰交換？（朋友名稱）" required>
+      <input class="inp" id="pokemon" placeholder="寶可夢（選填，先不選也可以，之後再補）">
+      <div class="pbox" id="pokeBox"></div>
+      <select class="inp" id="formSel" hidden aria-label="形態"></select>
+      <input class="inp" id="note" placeholder="備註（選填）">
+      <label class="chkrow"><input type="checkbox" id="addBc"><span>色背</span></label>
+      <label class="chkrow"><input type="checkbox" id="addSteal"><span>偷次數</span></label>
+      <label class="chkrow"><input type="checkbox" id="addRemote"><span>遠距交換</span></label>
+      <button class="btn" type="submit">＋ 新增這天的交換</button>
+    </form>
+    <div class="fsug" id="friendSug"></div>
+  </div>
+</section>
+
+<section id="view-shiny" hidden>
+<style>
+.stats{font-size:14px;margin:0 0 10px;line-height:1.6}
+.stats b{color:var(--accent)}
+.hchips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px}
+.chips button{border:2px solid var(--line);background:var(--soft);padding:2px 10px;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--accent);color:var(--on)}
+.sl{display:grid;gap:10px}
+.sech{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;border:3px solid var(--line);background:var(--accent);color:var(--on);padding:8px 10px;box-shadow:0 4px 0 var(--line);margin-top:8px;text-align:left}
+.sech small{opacity:.9;text-align:right}
+.sc{background:var(--card);border:3px solid var(--line);box-shadow:0 4px 0 var(--line);padding:8px}
+.sc.hit{border-color:var(--gold);box-shadow:0 4px 0 var(--gold)}
+.rw{display:flex;align-items:center;gap:8px}
+.who{flex:1;min-width:0;display:flex;align-items:center;gap:8px;border:0;background:none;padding:0;text-align:left}
+.who .nm{display:flex;flex-direction:column;min-width:0}
+.who .nm b{font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+.who .nm small{color:var(--mute);font-size:12px;line-height:1.3}
+.ctl{display:flex;align-items:center;gap:4px;flex:none}
+.rb{width:36px;height:36px;border:3px solid var(--line);background:var(--soft);font-size:18px;line-height:1;box-shadow:0 3px 0 var(--line);padding:0}
+.rb:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.rb.plus{background:var(--accent);color:var(--on)}
+.ctl input{width:54px;height:36px;text-align:center;border:3px solid var(--line);background:var(--bg);font-size:16px;padding:0}
+.dt{margin-top:10px;display:grid;gap:8px;border-top:3px dashed var(--line);padding-top:10px}
+.imgrow{display:flex;align-items:center;gap:10px}
+.imgrow .avb{border:0;background:none;padding:0;flex:none}
+.imgact{font-size:13px;color:var(--mute)}
+.imgact button{border:0;background:none;color:var(--accent);padding:0;text-decoration:underline;font-size:13px}
+.msel{width:100%;border:3px solid var(--line);background:var(--bg);padding:6px 8px}
+.odds{border:3px dashed var(--line);padding:8px;background:var(--bg);font-size:14px}
+.odds .r{display:flex;justify-content:space-between;gap:8px}
+.odds .r span:last-child{text-align:right;color:var(--accent)}
+.gauge{display:grid;grid-template-columns:repeat(20,1fr);gap:2px;margin:6px 0;border:3px solid var(--line);padding:2px;background:var(--card)}
+.gauge i{height:12px;background:var(--soft)}
+.gauge i.on{background:var(--accent)}
+.hundo{width:100%;border:3px solid var(--line);background:var(--soft);padding:8px;font-size:14px;box-shadow:0 3px 0 var(--line)}
+.hundo.on{background:var(--gold);color:#241d47;font-weight:700}
+.lvh{margin:6px 2px 0;color:var(--accent);font-size:15px}
+.zero{margin:0 4px;color:var(--mute);font-size:14px}
+.hb{flex:none;width:40px;height:40px;border:3px solid var(--line);background:var(--soft);color:var(--ink);line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 3px 0 var(--line);padding:0}
+.hb b{font-size:13px}.hb small{font-size:11px}
+.hb:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.sc.hit .hb{background:var(--gold);color:#241d47}
+.eh{flex:none;min-width:34px;height:34px;border:3px solid var(--line);background:var(--soft);font-size:14px;padding:0 6px}
+.eh.on{background:var(--gold);color:#241d47}
+.totals{margin-bottom:12px;font-size:14px;line-height:1.6}
+.totals .th{margin-bottom:6px}
+.totals .tr{display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;padding:2px 0;border-top:2px dashed var(--line)}
+.totals .tr span:last-child{color:var(--accent)}
+.totals .tr.big{font-size:15px}
+.totals .note2{color:var(--mute);display:block;font-size:12px}
+.prow{border-top:3px dashed var(--line);padding-top:8px}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}
+.hn{display:inline-block;min-width:36px;text-align:center;font-size:20px}
+.delb{border:3px solid var(--line);background:none;color:var(--mute);padding:6px;font-size:13px}
+.addbox{margin:0 0 12px}
+.addbox summary{cursor:pointer}
+.addbox form{display:grid;gap:8px;margin-top:10px}
+.foot{margin-top:18px;font-size:12px;color:var(--mute);line-height:1.7}
+.foot a{color:var(--accent)}
+.hchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.hchip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);background:var(--soft);padding:3px 4px 3px 8px;font-size:13px}
+.hchip button{border:2px solid var(--line);background:var(--card);color:var(--ink);min-width:28px;min-height:28px;padding:0;font:inherit}
+.hl{font-size:13px;color:var(--mute);margin-top:10px}
+.addb{display:block;width:100%;min-height:44px;margin:6px 0 10px;border:3px solid var(--line);background:var(--gold);color:#241d47;font:inherit;box-shadow:0 3px 0 var(--line)}
+.dt .hrow{margin:8px 0}
+.warn{margin:6px 0;color:var(--accent);font-size:13px}
+.eh.bcb{width:auto;padding:0 8px;white-space:nowrap}
+.item{flex-wrap:wrap}.item .txt{flex:1;min-width:90px}
+.bcl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;padding-left:2px;font-size:12px;color:var(--mute)}
+.bcl .bt{font-size:14px;color:var(--ink)}
+.addrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 10px}
+.addrow .addb{margin:0}
+.hchip .cbc{min-width:0;padding:0 6px;font-size:12px}
+.hchip.on{background:var(--gold);color:#241d47}
+.dang{background:#d9534f;color:#fff}
+#a2hs{width:100%}
+.sc.purc{border-color:#ff6fb5;box-shadow:0 4px 0 #ff6fb5}
+.sc.purc .hb{border-color:#ff6fb5}
+.rtag{display:inline-block;margin-left:6px;padding:0 5px;border:2px solid var(--line);background:#4cc9f0;color:#10243a;font-size:11px}
+.cell .rd{font-size:10px;background:#4cc9f0;color:#10243a;margin-top:1px}
+.lg{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:14px}
+.lg i{flex:none;width:34px;height:20px;border:3px solid var(--line);background:var(--card)}
+.lg i.y{border-color:var(--gold)}.lg i.p{border-color:#ff6fb5}
+.bar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;margin:4px 0 2px;height:10px}
+.bar i{background:var(--soft)}.bar i.on{background:var(--gold)}.bar i.pu{background:#ff6fb5}
+.mbtn{background:none;border:0;color:var(--accent);padding:2px 0;font:inherit;font-size:13px;text-align:left}
+.mchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.mchip{border:2px solid var(--line);background:var(--soft);color:var(--ink);padding:3px 7px;font:inherit;font-size:13px}
+.mchip.pu{border-color:#ff6fb5;color:#ff6fb5}
+.mod{position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;z-index:60;padding:12px}
+.mbox2{background:var(--card);border:3px solid var(--line);box-shadow:0 4px 0 var(--line);padding:12px;width:min(340px,100%);max-height:100%;overflow:auto}
+.mbox2 h3{margin:0 0 8px}
+.cvp{display:block;width:100%;aspect-ratio:1;background:repeating-conic-gradient(var(--soft) 0 25%,transparent 0 50%) 0 0/16px 16px;border:3px solid var(--line);touch-action:none;cursor:grab}
+.mbox2 input[type=range]{width:100%;margin:8px 0}
+.mmrow,.mrow{display:flex;gap:8px;margin:6px 0}
+.mmrow .mm{flex:1;min-height:40px;border:3px solid var(--line);background:var(--soft);color:var(--ink);font:inherit}
+.mmrow .mm[aria-pressed=true]{background:var(--accent);color:var(--on)}
+.mrow .btn{flex:1}
+.btn.gh{background:var(--soft);color:var(--ink)}
+.vseg{display:flex;gap:6px;margin:0 0 8px}
+.vseg button{flex:1;min-height:38px;border:3px solid var(--line);background:var(--soft);color:var(--ink);font:inherit}
+.vseg button[aria-pressed=true]{background:var(--accent);color:var(--on)}
+.grid.wv{grid-template-columns:1fr;gap:6px}
+.wrow{display:flex;gap:12px;text-align:left;border:3px solid var(--line);background:var(--card);padding:8px 10px;min-height:68px;color:var(--ink);font:inherit;align-items:flex-start}
+.wrow.today .wd{background:var(--accent);color:var(--on)}
+.wrow.sel{outline:3px solid var(--gold);outline-offset:-1px}
+.wd{flex:none;width:48px;text-align:center;padding:3px 0;border:2px solid var(--line)}
+.wd b{display:block;font-size:22px;line-height:1.15}.wd small{font-size:12px}
+.wl{flex:1;min-width:0;display:grid;gap:4px;align-content:center;min-height:48px}
+.we{font-size:15px;white-space:normal;overflow-wrap:anywhere;line-height:1.5}
+.we.done{color:var(--ok)}.we .p{color:var(--mute)}
+.wempty{color:var(--mute);font-size:14px}
+.cell{min-height:88px}.cell .num{font-size:15px}.chip{font-size:11px;line-height:1.5}.more,.cell .rd{font-size:11px}
+.fsug{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.fsug .sg{min-height:36px;color:var(--ink)}.fsug:empty{display:none}
+.evcard{border:3px solid #ff9f43;background:var(--soft);padding:8px 10px;margin:0 0 8px}
+.evcard .hint{margin:2px 0 0}
+.plancard{border:3px dashed var(--line);background:var(--soft);padding:8px 10px;margin:0 0 10px}
+.pl{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0}
+.pl .pt{flex:1;min-width:0;font-size:14px;overflow-wrap:anywhere}
+.pl .pb{display:flex;gap:6px;flex:none;flex-wrap:wrap;justify-content:flex-end;max-width:50%}
+.pn{font-size:14px;padding:6px 8px;margin:0 0 6px;border-color:#ff6fa5}
+.stag{background:#ff6fa5;color:#2b0a18}
+.rd.st{background:#ff6fa5;color:#2b0a18}
+.eh.stb.on{background:#ff6fa5;color:#2b0a18}
+.peli{display:grid;gap:6px;padding:8px;border:2px dashed var(--line);list-style:none}
+.prow{display:flex;gap:8px}
+.pcol{display:grid;gap:4px;justify-items:center}
+.sb{width:34px;height:24px;border:2px solid var(--line);background:var(--card);color:var(--mute);font:inherit;font-size:13px;padding:0}
+.sb[aria-checked=true]{background:#ff6fa5;color:#2b0a18}
+.tb{width:34px;height:34px;border:3px solid var(--line);background:var(--card);color:var(--ink);font:inherit;padding:0}
+.tb[aria-checked=true]{background:var(--ok);color:#10243a}
+.wev{font-size:13px;color:#2b1a00;background:#ff9f43;display:inline-block;padding:0 6px;border:2px solid var(--line);justify-self:start}
+.wpl{font-size:13px;color:var(--mute)}
+.cell .rd.ev{background:#ff9f43;color:#2b1a00}
+.cell .rd.pl{background:var(--soft);color:var(--ink)}
+.evrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0;font-size:14px}
+#evText{resize:vertical}
+details summary{cursor:pointer;margin:8px 0}
+</style>
+  <div class="box totals" id="totals"></div>
+  <details class="box addbox">
+    <summary>＋ 新增神獸（清單沒有的）</summary>
+    <form id="shinyForm" autocomplete="off">
+      <input class="inp" id="newName" placeholder="輸入編號（例如 718）或名稱" required>
+      <div class="pbox" id="newBox"></div>
+      <select class="inp" id="newForm" hidden aria-label="形態"></select>
+      <select class="inp" id="newLv" aria-label="分類"><option value="1">一級神</option><option value="2" selected>二級神</option><option value="U">究極異獸</option><option value="O">其他（不是神獸）</option></select>
+      <button class="btn" type="submit">＋ 新增</button>
+    </form>
+  </details>
+  <input class="inp" id="sq" type="search" placeholder="搜尋名稱或編號" autocomplete="off">
+  <div class="chips" id="filters">
+    <button type="button" data-f="all" aria-pressed="true">全部</button>
+    <button type="button" data-f="has" aria-pressed="false">有記錄</button>
+    <button type="button" data-f="nohit" aria-pressed="false">還沒出色百</button>
+    <button type="button" data-f="hit" aria-pressed="false">已出色百</button>
+  </div>
+  <div class="sl" id="shinyList"></div>
+  <input type="file" id="imgFile" accept="image/*" hidden>
+  <p class="foot">每隻右邊的 − / + 是亮晶晶交換了幾隻（總數），下面的「色背」是其中有色背的幾隻：例如交換 97、色背 67，就是色違 30、色背 67。左邊「色百」按鈕＝交換換到色百，按一下 +1；點開寶可夢可以刪除按錯的色百，或把某隻色百標記成色百背。「團戰打到的色百」選非淨化＝這隻完成、不用再換；選淨化＝還沒有非淨化色百，要繼續換。機率寫成「交換隻數/色百隻數 = 平均幾隻換到 1 隻色百」，例如 862/23 = 37.478；色百背則是「色背數/色百背隻數」。一級神／二級神是玩家社群的通俗分法，不是官方分類。</p>
+</section>
+
+<section id="view-set" hidden>
+<style>
+.set h3{margin:0 0 10px;font-size:17px}
+.set+.set{margin-top:18px}
+.sws{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.sw{display:flex;flex-direction:column;gap:6px;border:3px solid var(--line);background:var(--card);padding:6px;text-align:left}
+.sw[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:1px}
+.sw .cs{display:flex;height:22px;border:2px solid var(--line)}
+.sw .cs i{flex:1}
+.fld{display:grid;gap:6px;margin-bottom:12px;font-size:14px}
+.chkrow{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.chkrow input{width:22px;height:22px;accent-color:var(--accent)}
+.hint{font-size:12px;color:var(--mute);line-height:1.6;margin:0}
+</style>
+  <div class="box set">
+    <h3>🎨 主題</h3>
+    <div class="sws" id="themes"></div>
+  </div>
+  <div class="box set">
+    <h3>🖼️ 上傳圖片</h3>
+    <p class="hint">在「亮晶晶」分頁點開寶可夢，就能上傳自己的圖片（截圖、照片都可以），可以拖曳和縮放。</p>
+  </div>
+  <div class="box set">
+    <h3>🎨 邊框顏色說明</h3>
+    <div class="lg"><i class="y"></i><span>黃色邊框：已經有非淨化色百（交換換到，或團戰打到非淨化）</span></div>
+    <div class="lg"><i class="p"></i><span>粉紅邊框：只有團戰打到的淨化色百，還沒有非淨化色百，要繼續換</span></div>
+    <div class="lg"><i></i><span>一般邊框：還沒有色百</span></div>
+  </div>
+  <div class="box set" id="evCard">
+    <h3>🏆 比賽行程匯入</h3>
+    <textarea id="evText" class="inp" rows="7" placeholder="把比賽行程整段貼在這裡，例如：&#10;亞特蘭大｜1/15-17&#10;🕒 1/15 23:00～18 09:00&#10;33.75865,-84.39841"></textarea>
+    <button class="btn" type="button" id="evImport" style="margin-top:8px">匯入並標記到日曆</button>
+    <p class="hint" id="evMsg">🕒 的時間會當成台灣時間，依日期標記在日曆上。</p>
+    <div id="evList"></div>
+    <button class="btn dang" type="button" id="evClear" style="margin-top:8px">清除全部比賽</button>
+  </div>
+  <div class="box set">
+    <h3>🔄 一鍵重設</h3>
+    <button class="btn dang" type="button" id="resetShiny">重設亮晶晶紀錄</button>
+    <p class="hint">清掉所有寶可夢的交換數、色百、色背、團戰紀錄，以及自己新增的神獸，日曆保留。</p>
+    <button class="btn dang" type="button" id="resetAll" style="margin-top:12px">全部重設（含日曆）</button>
+    <p class="hint">連日曆的行程一起清空，主題設定會保留。按一次會先提示，3 秒內再按一次才會真的清掉。</p>
+  </div>
+</section>
+
+<p class="hint" style="text-align:center;margin-top:14px">版本 12/26f · 週五六日安排＋比賽匯入</p>
+<p id="mode" style="color:var(--mute);font-size:12px;text-align:center;margin-top:22px"></p>
+</main>
+<div id="toast" role="status"></div>
+
+<script>window.DEX=[["妙蛙種子","Bulbasaur"],["妙蛙草","Ivysaur"],["妙蛙花","Venusaur"],["小火龍","Charmander"],["火恐龍","Charmeleon"],["噴火龍","Charizard"],["傑尼龜","Squirtle"],["卡咪龜","Wartortle"],["水箭龜","Blastoise"],["綠毛蟲","Caterpie"],["鐵甲蛹","Metapod"],["巴大蝶","Butterfree"],["獨角蟲","Weedle"],["鐵殼蛹","Kakuna"],["大針蜂","Beedrill"],["波波","Pidgey"],["比比鳥","Pidgeotto"],["大比鳥","Pidgeot"],["小拉達","Rattata"],["拉達","Raticate"],["烈雀","Spearow"],["大嘴雀","Fearow"],["阿柏蛇","Ekans"],["阿柏怪","Arbok"],["皮卡丘","Pikachu"],["雷丘","Raichu"],["穿山鼠","Sandshrew"],["穿山王","Sandslash"],["尼多蘭","Nidoran♀"],["尼多娜","Nidorina"],["尼多后","Nidoqueen"],["尼多朗","Nidoran♂"],["尼多力諾","Nidorino"],["尼多王","Nidoking"],["皮皮","Clefairy"],["皮可西","Clefable"],["六尾","Vulpix"],["九尾","Ninetales"],["胖丁","Jigglypuff"],["胖可丁","Wigglytuff"],["超音蝠","Zubat"],["大嘴蝠","Golbat"],["走路草","Oddish"],["臭臭花","Gloom"],["霸王花","Vileplume"],["派拉斯","Paras"],["派拉斯特","Parasect"],["毛球","Venonat"],["摩魯蛾","Venomoth"],["地鼠","Diglett"],["三地鼠","Dugtrio"],["喵喵","Meowth"],["貓老大","Persian"],["可達鴨","Psyduck"],["哥達鴨","Golduck"],["猴怪","Mankey"],["火爆猴","Primeape"],["卡蒂狗","Growlithe"],["風速狗","Arcanine"],["蚊香蝌蚪","Poliwag"],["蚊香君","Poliwhirl"],["蚊香泳士","Poliwrath"],["凱西","Abra"],["勇基拉","Kadabra"],["胡地","Alakazam"],["腕力","Machop"],["豪力","Machoke"],["怪力","Machamp"],["喇叭芽","Bellsprout"],["口呆花","Weepinbell"],["大食花","Victreebel"],["瑪瑙水母","Tentacool"],["毒刺水母","Tentacruel"],["小拳石","Geodude"],["隆隆石","Graveler"],["隆隆岩","Golem"],["小火馬","Ponyta"],["烈焰馬","Rapidash"],["呆呆獸","Slowpoke"],["呆殼獸","Slowbro"],["小磁怪","Magnemite"],["三合一磁怪","Magneton"],["大蔥鴨","Farfetch’d"],["嘟嘟","Doduo"],["嘟嘟利","Dodrio"],["小海獅","Seel"],["白海獅","Dewgong"],["臭泥","Grimer"],["臭臭泥","Muk"],["大舌貝","Shellder"],["刺甲貝","Cloyster"],["鬼斯","Gastly"],["鬼斯通","Haunter"],["耿鬼","Gengar"],["大岩蛇","Onix"],["催眠貘","Drowzee"],["引夢貘人","Hypno"],["大鉗蟹","Krabby"],["巨鉗蟹","Kingler"],["霹靂電球","Voltorb"],["頑皮雷彈","Electrode"],["蛋蛋","Exeggcute"],["椰蛋樹","Exeggutor"],["卡拉卡拉","Cubone"],["嘎啦嘎啦","Marowak"],["飛腿郎","Hitmonlee"],["快拳郎","Hitmonchan"],["大舌頭","Lickitung"],["瓦斯彈","Koffing"],["雙彈瓦斯","Weezing"],["獨角犀牛","Rhyhorn"],["鑽角犀獸","Rhydon"],["吉利蛋","Chansey"],["蔓藤怪","Tangela"],["袋獸","Kangaskhan"],["墨海馬","Horsea"],["海刺龍","Seadra"],["角金魚","Goldeen"],["金魚王","Seaking"],["海星星","Staryu"],["寶石海星","Starmie"],["魔牆人偶","Mr. Mime"],["飛天螳螂","Scyther"],["迷唇姐","Jynx"],["電擊獸","Electabuzz"],["鴨嘴火獸","Magmar"],["凱羅斯","Pinsir"],["肯泰羅","Tauros"],["鯉魚王","Magikarp"],["暴鯉龍","Gyarados"],["拉普拉斯","Lapras"],["百變怪","Ditto"],["伊布","Eevee"],["水伊布","Vaporeon"],["雷伊布","Jolteon"],["火伊布","Flareon"],["多邊獸","Porygon"],["菊石獸","Omanyte"],["多刺菊石獸","Omastar"],["化石盔","Kabuto"],["鐮刀盔","Kabutops"],["化石翼龍","Aerodactyl"],["卡比獸","Snorlax"],["急凍鳥","Articuno"],["閃電鳥","Zapdos"],["火焰鳥","Moltres"],["迷你龍","Dratini"],["哈克龍","Dragonair"],["快龍","Dragonite"],["超夢","Mewtwo"],["夢幻","Mew"],["菊草葉","Chikorita"],["月桂葉","Bayleef"],["大竺葵","Meganium"],["火球鼠","Cyndaquil"],["火岩鼠","Quilava"],["火爆獸","Typhlosion"],["小鋸鱷","Totodile"],["藍鱷","Croconaw"],["大力鱷","Feraligatr"],["尾立","Sentret"],["大尾立","Furret"],["咕咕","Hoothoot"],["貓頭夜鷹","Noctowl"],["芭瓢蟲","Ledyba"],["安瓢蟲","Ledian"],["圓絲蛛","Spinarak"],["阿利多斯","Ariados"],["叉字蝠","Crobat"],["燈籠魚","Chinchou"],["電燈怪","Lanturn"],["皮丘","Pichu"],["皮寶寶","Cleffa"],["寶寶丁","Igglybuff"],["波克比","Togepi"],["波克基古","Togetic"],["天然雀","Natu"],["天然鳥","Xatu"],["咩利羊","Mareep"],["茸茸羊","Flaaffy"],["電龍","Ampharos"],["美麗花","Bellossom"],["瑪力露","Marill"],["瑪力露麗","Azumarill"],["樹才怪","Sudowoodo"],["蚊香蛙皇","Politoed"],["毽子草","Hoppip"],["毽子花","Skiploom"],["毽子棉","Jumpluff"],["長尾怪手","Aipom"],["向日種子","Sunkern"],["向日花怪","Sunflora"],["蜻蜻蜓","Yanma"],["烏波","Wooper"],["沼王","Quagsire"],["太陽伊布","Espeon"],["月亮伊布","Umbreon"],["黑暗鴉","Murkrow"],["呆呆王","Slowking"],["夢妖","Misdreavus"],["未知圖騰","Unown"],["果然翁","Wobbuffet"],["麒麟奇","Girafarig"],["榛果球","Pineco"],["佛烈托斯","Forretress"],["土龍弟弟","Dunsparce"],["天蠍","Gligar"],["大鋼蛇","Steelix"],["布魯","Snubbull"],["布魯皇","Granbull"],["千針魚","Qwilfish"],["巨鉗螳螂","Scizor"],["壺壺","Shuckle"],["赫拉克羅斯","Heracross"],["狃拉","Sneasel"],["熊寶寶","Teddiursa"],["圈圈熊","Ursaring"],["熔岩蟲","Slugma"],["熔岩蝸牛","Magcargo"],["小山豬","Swinub"],["長毛豬","Piloswine"],["太陽珊瑚","Corsola"],["鐵炮魚","Remoraid"],["章魚桶","Octillery"],["信使鳥","Delibird"],["巨翅飛魚","Mantine"],["盔甲鳥","Skarmory"],["戴魯比","Houndour"],["黑魯加","Houndoom"],["刺龍王","Kingdra"],["小小象","Phanpy"],["頓甲","Donphan"],["多邊獸Ⅱ","Porygon2"],["驚角鹿","Stantler"],["圖圖犬","Smeargle"],["無畏小子","Tyrogue"],["戰舞郎","Hitmontop"],["迷唇娃","Smoochum"],["電擊怪","Elekid"],["鴨嘴寶寶","Magby"],["大奶罐","Miltank"],["幸福蛋","Blissey"],["雷公","Raikou"],["炎帝","Entei"],["水君","Suicune"],["幼基拉斯","Larvitar"],["沙基拉斯","Pupitar"],["班基拉斯","Tyranitar"],["洛奇亞","Lugia"],["鳳王","Ho-Oh"],["時拉比","Celebi"],["木守宮","Treecko"],["森林蜥蜴","Grovyle"],["蜥蜴王","Sceptile"],["火稚雞","Torchic"],["力壯雞","Combusken"],["火焰雞","Blaziken"],["水躍魚","Mudkip"],["沼躍魚","Marshtomp"],["巨沼怪","Swampert"],["土狼犬","Poochyena"],["大狼犬","Mightyena"],["蛇紋熊","Zigzagoon"],["直衝熊","Linoone"],["刺尾蟲","Wurmple"],["甲殼繭","Silcoon"],["狩獵鳳蝶","Beautifly"],["盾甲繭","Cascoon"],["毒粉蛾","Dustox"],["蓮葉童子","Lotad"],["蓮帽小童","Lombre"],["樂天河童","Ludicolo"],["橡實果","Seedot"],["長鼻葉","Nuzleaf"],["狡猾天狗","Shiftry"],["傲骨燕","Taillow"],["大王燕","Swellow"],["長翅鷗","Wingull"],["大嘴鷗","Pelipper"],["拉魯拉絲","Ralts"],["奇魯莉安","Kirlia"],["沙奈朵","Gardevoir"],["溜溜糖球","Surskit"],["雨翅蛾","Masquerain"],["蘑蘑菇","Shroomish"],["斗笠菇","Breloom"],["懶人獺","Slakoth"],["過動猿","Vigoroth"],["請假王","Slaking"],["土居忍士","Nincada"],["鐵面忍者","Ninjask"],["脫殼忍者","Shedinja"],["咕妞妞","Whismur"],["吼爆彈","Loudred"],["爆音怪","Exploud"],["幕下力士","Makuhita"],["鐵掌力士","Hariyama"],["露力麗","Azurill"],["朝北鼻","Nosepass"],["向尾喵","Skitty"],["優雅貓","Delcatty"],["勾魂眼","Sableye"],["大嘴娃","Mawile"],["可可多拉","Aron"],["可多拉","Lairon"],["波士可多拉","Aggron"],["瑪沙那","Meditite"],["恰雷姆","Medicham"],["落雷獸","Electrike"],["雷電獸","Manectric"],["正電拍拍","Plusle"],["負電拍拍","Minun"],["電螢蟲","Volbeat"],["甜甜螢","Illumise"],["毒薔薇","Roselia"],["溶食獸","Gulpin"],["吞食獸","Swalot"],["利牙魚","Carvanha"],["巨牙鯊","Sharpedo"],["吼吼鯨","Wailmer"],["吼鯨王","Wailord"],["呆火駝","Numel"],["噴火駝","Camerupt"],["煤炭龜","Torkoal"],["跳跳豬","Spoink"],["噗噗豬","Grumpig"],["晃晃斑","Spinda"],["大顎蟻","Trapinch"],["超音波幼蟲","Vibrava"],["沙漠蜻蜓","Flygon"],["刺球仙人掌","Cacnea"],["夢歌仙人掌","Cacturne"],["青綿鳥","Swablu"],["七夕青鳥","Altaria"],["貓鼬斬","Zangoose"],["飯匙蛇","Seviper"],["月石","Lunatone"],["太陽岩","Solrock"],["泥泥鰍","Barboach"],["鯰魚王","Whiscash"],["龍蝦小兵","Corphish"],["鐵螯龍蝦","Crawdaunt"],["天秤偶","Baltoy"],["念力土偶","Claydol"],["觸手百合","Lileep"],["搖籃百合","Cradily"],["太古羽蟲","Anorith"],["太古盔甲","Armaldo"],["醜醜魚","Feebas"],["美納斯","Milotic"],["飄浮泡泡","Castform"],["變隱龍","Kecleon"],["怨影娃娃","Shuppet"],["詛咒娃娃","Banette"],["夜巡靈","Duskull"],["彷徨夜靈","Dusclops"],["熱帶龍","Tropius"],["風鈴鈴","Chimecho"],["阿勃梭魯","Absol"],["小果然","Wynaut"],["雪童子","Snorunt"],["冰鬼護","Glalie"],["海豹球","Spheal"],["海魔獅","Sealeo"],["帝牙海獅","Walrein"],["珍珠貝","Clamperl"],["獵斑魚","Huntail"],["櫻花魚","Gorebyss"],["古空棘魚","Relicanth"],["愛心魚","Luvdisc"],["寶貝龍","Bagon"],["甲殼龍","Shelgon"],["暴飛龍","Salamence"],["鐵啞鈴","Beldum"],["金屬怪","Metang"],["巨金怪","Metagross"],["雷吉洛克","Regirock"],["雷吉艾斯","Regice"],["雷吉斯奇魯","Registeel"],["拉帝亞斯","Latias"],["拉帝歐斯","Latios"],["蓋歐卡","Kyogre"],["固拉多","Groudon"],["烈空坐","Rayquaza"],["基拉祈","Jirachi"],["代歐奇希斯","Deoxys"],["草苗龜","Turtwig"],["樹林龜","Grotle"],["土台龜","Torterra"],["小火焰猴","Chimchar"],["猛火猴","Monferno"],["烈焰猴","Infernape"],["波加曼","Piplup"],["波皇子","Prinplup"],["帝王拿波","Empoleon"],["姆克兒","Starly"],["姆克鳥","Staravia"],["姆克鷹","Staraptor"],["大牙狸","Bidoof"],["大尾狸","Bibarel"],["圓法師","Kricketot"],["音箱蟀","Kricketune"],["小貓怪","Shinx"],["勒克貓","Luxio"],["倫琴貓","Luxray"],["含羞苞","Budew"],["羅絲雷朵","Roserade"],["頭蓋龍","Cranidos"],["戰槌龍","Rampardos"],["盾甲龍","Shieldon"],["護城龍","Bastiodon"],["結草兒","Burmy"],["結草貴婦","Wormadam"],["紳士蛾","Mothim"],["三蜜蜂","Combee"],["蜂女王","Vespiquen"],["帕奇利茲","Pachirisu"],["泳圈鼬","Buizel"],["浮潛鼬","Floatzel"],["櫻花寶","Cherubi"],["櫻花兒","Cherrim"],["無殼海兔","Shellos"],["海兔獸","Gastrodon"],["雙尾怪手","Ambipom"],["飄飄球","Drifloon"],["隨風球","Drifblim"],["捲捲耳","Buneary"],["長耳兔","Lopunny"],["夢妖魔","Mismagius"],["烏鴉頭頭","Honchkrow"],["魅力喵","Glameow"],["東施喵","Purugly"],["鈴鐺響","Chingling"],["臭鼬噗","Stunky"],["坦克臭鼬","Skuntank"],["銅鏡怪","Bronzor"],["青銅鐘","Bronzong"],["盆才怪","Bonsly"],["魔尼尼","Mime Jr."],["小福蛋","Happiny"],["聒噪鳥","Chatot"],["花岩怪","Spiritomb"],["圓陸鯊","Gible"],["尖牙陸鯊","Gabite"],["烈咬陸鯊","Garchomp"],["小卡比獸","Munchlax"],["利歐路","Riolu"],["路卡利歐","Lucario"],["沙河馬","Hippopotas"],["河馬獸","Hippowdon"],["鉗尾蠍","Skorupi"],["龍王蠍","Drapion"],["不良蛙","Croagunk"],["毒骷蛙","Toxicroak"],["尖牙籠","Carnivine"],["螢光魚","Finneon"],["霓虹魚","Lumineon"],["小球飛魚","Mantyke"],["雪笠怪","Snover"],["暴雪王","Abomasnow"],["瑪狃拉","Weavile"],["自爆磁怪","Magnezone"],["大舌舔","Lickilicky"],["超甲狂犀","Rhyperior"],["巨蔓藤","Tangrowth"],["電擊魔獸","Electivire"],["鴨嘴炎獸","Magmortar"],["波克基斯","Togekiss"],["遠古巨蜓","Yanmega"],["葉伊布","Leafeon"],["冰伊布","Glaceon"],["天蠍王","Gliscor"],["象牙豬","Mamoswine"],["多邊獸Ｚ","Porygon-Z"],["艾路雷朵","Gallade"],["大朝北鼻","Probopass"],["黑夜魔靈","Dusknoir"],["雪妖女","Froslass"],["洛托姆","Rotom"],["由克希","Uxie"],["艾姆利多","Mesprit"],["亞克諾姆","Azelf"],["帝牙盧卡","Dialga"],["帕路奇亞","Palkia"],["席多藍恩","Heatran"],["雷吉奇卡斯","Regigigas"],["騎拉帝納","Giratina"],["克雷色利亞","Cresselia"],["霏歐納","Phione"],["瑪納霏","Manaphy"],["達克萊伊","Darkrai"],["謝米","Shaymin"],["阿爾宙斯","Arceus"],["比克提尼","Victini"],["藤藤蛇","Snivy"],["青藤蛇","Servine"],["君主蛇","Serperior"],["暖暖豬","Tepig"],["炒炒豬","Pignite"],["炎武王","Emboar"],["水水獺","Oshawott"],["雙刃丸","Dewott"],["大劍鬼","Samurott"],["探探鼠","Patrat"],["步哨鼠","Watchog"],["小約克","Lillipup"],["哈約克","Herdier"],["長毛狗","Stoutland"],["扒手貓","Purrloin"],["酷豹","Liepard"],["花椰猴","Pansage"],["花椰猿","Simisage"],["爆香猴","Pansear"],["爆香猿","Simisear"],["冷水猴","Panpour"],["冷水猿","Simipour"],["食夢夢","Munna"],["夢夢蝕","Musharna"],["豆豆鴿","Pidove"],["咕咕鴿","Tranquill"],["高傲雉雞","Unfezant"],["斑斑馬","Blitzle"],["雷電斑馬","Zebstrika"],["石丸子","Roggenrola"],["地幔岩","Boldore"],["龐岩怪","Gigalith"],["滾滾蝙蝠","Woobat"],["心蝙蝠","Swoobat"],["螺釘地鼠","Drilbur"],["龍頭地鼠","Excadrill"],["差不多娃娃","Audino"],["搬運小匠","Timburr"],["鐵骨土人","Gurdurr"],["修建老匠","Conkeldurr"],["圓蝌蚪","Tympole"],["藍蟾蜍","Palpitoad"],["蟾蜍王","Seismitoad"],["投摔鬼","Throh"],["打擊鬼","Sawk"],["蟲寶包","Sewaddle"],["寶包繭","Swadloon"],["保母蟲","Leavanny"],["百足蜈蚣","Venipede"],["車輪毬","Whirlipede"],["蜈蚣王","Scolipede"],["木棉球","Cottonee"],["風妖精","Whimsicott"],["百合根娃娃","Petilil"],["裙兒小姐","Lilligant"],["野蠻鱸魚","Basculin"],["黑眼鱷","Sandile"],["混混鱷","Krokorok"],["流氓鱷","Krookodile"],["火紅不倒翁","Darumaka"],["達摩狒狒","Darmanitan"],["沙鈴仙人掌","Maractus"],["石居蟹","Dwebble"],["岩殿居蟹","Crustle"],["滑滑小子","Scraggy"],["頭巾混混","Scrafty"],["象徵鳥","Sigilyph"],["哭哭面具","Yamask"],["死神棺","Cofagrigus"],["原蓋海龜","Tirtouga"],["肋骨海龜","Carracosta"],["始祖小鳥","Archen"],["始祖大鳥","Archeops"],["破破袋","Trubbish"],["灰塵山","Garbodor"],["索羅亞","Zorua"],["索羅亞克","Zoroark"],["泡沫栗鼠","Minccino"],["奇諾栗鼠","Cinccino"],["哥德寶寶","Gothita"],["哥德小童","Gothorita"],["哥德小姐","Gothitelle"],["單卵細胞球","Solosis"],["雙卵細胞球","Duosion"],["人造細胞卵","Reuniclus"],["鴨寶寶","Ducklett"],["舞天鵝","Swanna"],["迷你冰","Vanillite"],["多多冰","Vanillish"],["雙倍多多冰","Vanilluxe"],["四季鹿","Deerling"],["萌芽鹿","Sawsbuck"],["電飛鼠","Emolga"],["蓋蓋蟲","Karrablast"],["騎士蝸牛","Escavalier"],["哎呀球菇","Foongus"],["敗露球菇","Amoonguss"],["輕飄飄","Frillish"],["胖嘟嘟","Jellicent"],["保母曼波","Alomomola"],["電電蟲","Joltik"],["電蜘蛛","Galvantula"],["種子鐵球","Ferroseed"],["堅果啞鈴","Ferrothorn"],["齒輪兒","Klink"],["齒輪組","Klang"],["齒輪怪","Klinklang"],["麻麻小魚","Tynamo"],["麻麻鰻","Eelektrik"],["麻麻鰻魚王","Eelektross"],["小灰怪","Elgyem"],["大宇怪","Beheeyem"],["燭光靈","Litwick"],["燈火幽靈","Lampent"],["水晶燈火靈","Chandelure"],["牙牙","Axew"],["斧牙龍","Fraxure"],["雙斧戰龍","Haxorus"],["噴嚏熊","Cubchoo"],["凍原熊","Beartic"],["幾何雪花","Cryogonal"],["小嘴蝸","Shelmet"],["敏捷蟲","Accelgor"],["泥巴魚","Stunfisk"],["功夫鼬","Mienfoo"],["師父鼬","Mienshao"],["赤面龍","Druddigon"],["泥偶小人","Golett"],["泥偶巨人","Golurk"],["駒刀小兵","Pawniard"],["劈斬司令","Bisharp"],["爆炸頭水牛","Bouffalant"],["毛頭小鷹","Rufflet"],["勇士雄鷹","Braviary"],["禿鷹丫頭","Vullaby"],["禿鷹娜","Mandibuzz"],["熔蟻獸","Heatmor"],["鐵蟻","Durant"],["單首龍","Deino"],["雙首暴龍","Zweilous"],["三首惡龍","Hydreigon"],["燃燒蟲","Larvesta"],["火神蛾","Volcarona"],["勾帕路翁","Cobalion"],["代拉基翁","Terrakion"],["畢力吉翁","Virizion"],["龍捲雲","Tornadus"],["雷電雲","Thundurus"],["萊希拉姆","Reshiram"],["捷克羅姆","Zekrom"],["土地雲","Landorus"],["酋雷姆","Kyurem"],["凱路迪歐","Keldeo"],["美洛耶塔","Meloetta"],["蓋諾賽克特","Genesect"],["哈力栗","Chespin"],["胖胖哈力","Quilladin"],["布里卡隆","Chesnaught"],["火狐狸","Fennekin"],["長尾火狐","Braixen"],["妖火紅狐","Delphox"],["呱呱泡蛙","Froakie"],["呱頭蛙","Frogadier"],["甲賀忍蛙","Greninja"],["掘掘兔","Bunnelby"],["掘地兔","Diggersby"],["小箭雀","Fletchling"],["火箭雀","Fletchinder"],["烈箭鷹","Talonflame"],["粉蝶蟲","Scatterbug"],["粉蝶蛹","Spewpa"],["彩粉蝶","Vivillon"],["小獅獅","Litleo"],["火炎獅","Pyroar"],["花蓓蓓","Flabébé"],["花葉蒂","Floette"],["花潔夫人","Florges"],["坐騎小羊","Skiddo"],["坐騎山羊","Gogoat"],["頑皮熊貓","Pancham"],["流氓熊貓","Pangoro"],["多麗米亞","Furfrou"],["妙喵","Espurr"],["超能妙喵","Meowstic"],["獨劍鞘","Honedge"],["雙劍鞘","Doublade"],["堅盾劍怪","Aegislash"],["粉香香","Spritzee"],["芳香精","Aromatisse"],["綿綿泡芙","Swirlix"],["胖甜妮","Slurpuff"],["好啦魷","Inkay"],["烏賊王","Malamar"],["龜腳腳","Binacle"],["龜足巨鎧","Barbaracle"],["垃垃藻","Skrelp"],["毒藻龍","Dragalge"],["鐵臂槍蝦","Clauncher"],["鋼炮臂蝦","Clawitzer"],["傘電蜥","Helioptile"],["光電傘蜥","Heliolisk"],["寶寶暴龍","Tyrunt"],["怪顎龍","Tyrantrum"],["冰雪龍","Amaura"],["冰雪巨龍","Aurorus"],["仙子伊布","Sylveon"],["摔角鷹人","Hawlucha"],["咚咚鼠","Dedenne"],["小碎鑽","Carbink"],["黏黏寶","Goomy"],["黏美兒","Sliggoo"],["黏美龍","Goodra"],["鑰圈兒","Klefki"],["小木靈","Phantump"],["朽木妖","Trevenant"],["南瓜精","Pumpkaboo"],["南瓜怪人","Gourgeist"],["冰寶","Bergmite"],["冰岩怪","Avalugg"],["嗡蝠","Noibat"],["音波龍","Noivern"],["哲爾尼亞斯","Xerneas"],["伊裴爾塔爾","Yveltal"],["基格爾德","Zygarde"],["蒂安希","Diancie"],["胡帕","Hoopa"],["波爾凱尼恩","Volcanion"],["木木梟","Rowlet"],["投羽梟","Dartrix"],["狙射樹梟","Decidueye"],["火斑喵","Litten"],["炎熱喵","Torracat"],["熾焰咆哮虎","Incineroar"],["球球海獅","Popplio"],["花漾海獅","Brionne"],["西獅海壬","Primarina"],["小篤兒","Pikipek"],["喇叭啄鳥","Trumbeak"],["銃嘴大鳥","Toucannon"],["貓鼬少","Yungoos"],["貓鼬探長","Gumshoos"],["強顎雞母蟲","Grubbin"],["蟲電寶","Charjabug"],["鍬農炮蟲","Vikavolt"],["好勝蟹","Crabrawler"],["好勝毛蟹","Crabominable"],["花舞鳥","Oricorio"],["萌虻","Cutiefly"],["蝶結萌虻","Ribombee"],["岩狗狗","Rockruff"],["鬃岩狼人","Lycanroc"],["弱丁魚","Wishiwashi"],["好壞星","Mareanie"],["超壞星","Toxapex"],["泥驢仔","Mudbray"],["重泥挽馬","Mudsdale"],["滴蛛","Dewpider"],["滴蛛霸","Araquanid"],["偽螳草","Fomantis"],["蘭螳花","Lurantis"],["睡睡菇","Morelull"],["燈罩夜菇","Shiinotic"],["夜盜火蜥","Salandit"],["焰后蜥","Salazzle"],["童偶熊","Stufful"],["穿著熊","Bewear"],["甜竹竹","Bounsweet"],["甜舞妮","Steenee"],["甜冷美后","Tsareena"],["花療環環","Comfey"],["智揮猩","Oranguru"],["投擲猴","Passimian"],["膽小蟲","Wimpod"],["具甲武者","Golisopod"],["沙丘娃","Sandygast"],["噬沙堡爺","Palossand"],["拳海參","Pyukumuku"],["屬性：空","Type: Null"],["銀伴戰獸","Silvally"],["小隕星","Minior"],["樹枕尾熊","Komala"],["爆焰龜獸","Turtonator"],["托戈德瑪爾","Togedemaru"],["謎擬Ｑ","Mimikyu"],["磨牙彩皮魚","Bruxish"],["老翁龍","Drampa"],["破破舵輪","Dhelmise"],["心鱗寶","Jangmo-o"],["鱗甲龍","Hakamo-o"],["杖尾鱗甲龍","Kommo-o"],["卡璞・鳴鳴","Tapu Koko"],["卡璞・蝶蝶","Tapu Lele"],["卡璞・哞哞","Tapu Bulu"],["卡璞・鰭鰭","Tapu Fini"],["科斯莫古","Cosmog"],["科斯莫姆","Cosmoem"],["索爾迦雷歐","Solgaleo"],["露奈雅拉","Lunala"],["虛吾伊德","Nihilego"],["爆肌蚊","Buzzwole"],["費洛美螂","Pheromosa"],["電束木","Xurkitree"],["鐵火輝夜","Celesteela"],["紙御劍","Kartana"],["惡食大王","Guzzlord"],["奈克洛茲瑪","Necrozma"],["瑪機雅娜","Magearna"],["瑪夏多","Marshadow"],["毒貝比","Poipole"],["四顎針龍","Naganadel"],["壘磊石","Stakataka"],["砰頭小丑","Blacephalon"],["捷拉奧拉","Zeraora"],["美錄坦","Meltan"],["美錄梅塔","Melmetal"],["敲音猴","Grookey"],["啪咚猴","Thwackey"],["轟擂金剛猩","Rillaboom"],["炎兔兒","Scorbunny"],["騰蹴小將","Raboot"],["閃焰王牌","Cinderace"],["淚眼蜥","Sobble"],["變澀蜥","Drizzile"],["千面避役","Inteleon"],["貪心栗鼠","Skwovet"],["藏飽栗鼠","Greedent"],["稚山雀","Rookidee"],["藍鴉","Corvisquire"],["鋼鎧鴉","Corviknight"],["索偵蟲","Blipbug"],["天罩蟲","Dottler"],["以歐路普","Orbeetle"],["偷兒狐","Nickit"],["狐大盜","Thievul"],["幼棉棉","Gossifleur"],["白蓬蓬","Eldegoss"],["毛辮羊","Wooloo"],["毛毛角羊","Dubwool"],["咬咬龜","Chewtle"],["暴噬龜","Drednaw"],["來電汪","Yamper"],["逐電犬","Boltund"],["小炭仔","Rolycoly"],["大炭車","Carkol"],["巨炭山","Coalossal"],["啃果蟲","Applin"],["蘋裹龍","Flapple"],["豐蜜龍","Appletun"],["沙包蛇","Silicobra"],["沙螺蟒","Sandaconda"],["古月鳥","Cramorant"],["刺梭魚","Arrokuda"],["戽斗尖梭","Barraskewda"],["毒電嬰","Toxel"],["顫弦蠑螈","Toxtricity"],["燒火蚣","Sizzlipede"],["焚焰蚣","Centiskorch"],["拳拳蛸","Clobbopus"],["八爪武師","Grapploct"],["來悲茶","Sinistea"],["怖思壺","Polteageist"],["迷布莉姆","Hatenna"],["提布莉姆","Hattrem"],["布莉姆溫","Hatterene"],["搗蛋小妖","Impidimp"],["詐唬魔","Morgrem"],["長毛巨魔","Grimmsnarl"],["堵攔熊","Obstagoon"],["喵頭目","Perrserker"],["魔靈珊瑚","Cursola"],["蔥遊兵","Sirfetch’d"],["踏冰人偶","Mr. Rime"],["死神板","Runerigus"],["小仙奶","Milcery"],["霜奶仙","Alcremie"],["列陣兵","Falinks"],["啪嚓海膽","Pincurchin"],["雪吞蟲","Snom"],["雪絨蛾","Frosmoth"],["巨石丁","Stonjourner"],["冰砌鵝","Eiscue"],["愛管侍","Indeedee"],["莫魯貝可","Morpeko"],["銅象","Cufant"],["大王銅象","Copperajah"],["雷鳥龍","Dracozolt"],["雷鳥海獸","Arctozolt"],["鰓魚龍","Dracovish"],["鰓魚海獸","Arctovish"],["鋁鋼龍","Duraludon"],["多龍梅西亞","Dreepy"],["多龍奇","Drakloak"],["多龍巴魯托","Dragapult"],["蒼響","Zacian"],["藏瑪然特","Zamazenta"],["無極汰那","Eternatus"],["熊徒弟","Kubfu"],["武道熊師","Urshifu"],["薩戮德","Zarude"],["雷吉艾勒奇","Regieleki"],["雷吉鐸拉戈","Regidrago"],["雪暴馬","Glastrier"],["靈幽馬","Spectrier"],["蕾冠王","Calyrex"],["詭角鹿","Wyrdeer"],["劈斧螳螂","Kleavor"],["月月熊","Ursaluna"],["幽尾玄魚","Basculegion"],["大狃拉","Sneasler"],["萬針魚","Overqwil"],["眷戀雲","Enamorus"],["新葉喵","Sprigatito"],["蒂蕾喵","Floragato"],["魔幻假面喵","Meowscarada"],["呆火鱷","Fuecoco"],["炙燙鱷","Crocalor"],["骨紋巨聲鱷","Skeledirge"],["潤水鴨","Quaxly"],["湧躍鴨","Quaxwell"],["狂歡浪舞鴨","Quaquaval"],["愛吃豚","Lechonk"],["飄香豚","Oinkologne"],["團珠蛛","Tarountula"],["操陷蛛","Spidops"],["豆蟋蟀","Nymble"],["烈腿蝗","Lokix"],["布撥","Pawmi"],["布土撥","Pawmo"],["巴布土撥","Pawmot"],["一對鼠","Tandemaus"],["一家鼠","Maushold"],["狗仔包","Fidough"],["麻花犬","Dachsbun"],["迷你芙","Smoliv"],["奧利紐","Dolliv"],["奧利瓦","Arboliva"],["怒鸚哥","Squawkabilly"],["鹽石寶","Nacli"],["鹽石壘","Naclstack"],["鹽石巨靈","Garganacl"],["炭小侍","Charcadet"],["紅蓮鎧騎","Armarouge"],["蒼炎刃鬼","Ceruledge"],["光蚪仔","Tadbulb"],["電肚蛙","Bellibolt"],["電海燕","Wattrel"],["大電海燕","Kilowattrel"],["偶叫獒","Maschiff"],["獒教父","Mabosstiff"],["滋汁鼴","Shroodle"],["塗標客","Grafaiai"],["納噬草","Bramblin"],["怖納噬草","Brambleghast"],["原野水母","Toedscool"],["陸地水母","Toedscruel"],["毛崖蟹","Klawf"],["熱辣娃","Capsakid"],["狠辣椒","Scovillain"],["蟲滾泥","Rellor"],["蟲甲聖","Rabsca"],["飄飄雛","Flittle"],["超能豔鴕","Espathra"],["小鍛匠","Tinkatink"],["巧鍛匠","Tinkatuff"],["巨鍛匠","Tinkaton"],["海地鼠","Wiglett"],["三海地鼠","Wugtrio"],["下石鳥","Bombirdier"],["波普海豚","Finizen"],["海豚俠","Palafin"],["噗隆隆","Varoom"],["普隆隆姆","Revavroom"],["摩托蜥","Cyclizar"],["拖拖蚓","Orthworm"],["晶光芽","Glimmet"],["晶光花","Glimmora"],["墓仔狗","Greavard"],["墓揚犬","Houndstone"],["纏紅鶴","Flamigo"],["走鯨","Cetoddle"],["浩大鯨","Cetitan"],["輕身鱈","Veluza"],["吃吼霸","Dondozo"],["米立龍","Tatsugiri"],["棄世猴","Annihilape"],["土王","Clodsire"],["奇麒麟","Farigiraf"],["土龍節節","Dudunsparce"],["仆斬將軍","Kingambit"],["雄偉牙","Great Tusk"],["吼叫尾","Scream Tail"],["猛惡菇","Brute Bonnet"],["振翼髮","Flutter Mane"],["爬地翅","Slither Wing"],["沙鐵皮","Sandy Shocks"],["鐵轍跡","Iron Treads"],["鐵包袱","Iron Bundle"],["鐵臂膀","Iron Hands"],["鐵脖頸","Iron Jugulis"],["鐵毒蛾","Iron Moth"],["鐵荊棘","Iron Thorns"],["涼脊龍","Frigibax"],["凍脊龍","Arctibax"],["戟脊龍","Baxcalibur"],["索財靈","Gimmighoul"],["賽富豪","Gholdengo"],["古簡蝸","Wo-Chien"],["古劍豹","Chien-Pao"],["古鼎鹿","Ting-Lu"],["古玉魚","Chi-Yu"],["轟鳴月","Roaring Moon"],["鐵武者","Iron Valiant"],["故勒頓","Koraidon"],["密勒頓","Miraidon"],["波盪水","Walking Wake"],["鐵斑葉","Iron Leaves"],["裹蜜蟲","Dipplin"],["斯魔茶","Poltchageist"],["來悲粗茶","Sinistcha"],["夠讚狗","Okidogi"],["願增猿","Munkidori"],["吉雉雞","Fezandipiti"],["厄鬼椪","Ogerpon"],["鋁鋼橋龍","Archaludon"],["蜜集大蛇","Hydrapple"],["破空焰","Gouging Fire"],["猛雷鼓","Raging Bolt"],["鐵磐岩","Iron Boulder"],["鐵頭殼","Iron Crown"],["太樂巴戈斯","Terapagos"],["桃歹郎","Pecharunt"]];
+window.CAT=[{"c":"2","d":144,"k":"","f":""},{"c":"2","d":144,"k":"galar","f":"伽勒爾"},{"c":"2","d":145,"k":"","f":""},{"c":"2","d":145,"k":"galar","f":"伽勒爾"},{"c":"2","d":146,"k":"","f":""},{"c":"2","d":146,"k":"galar","f":"伽勒爾"},{"c":"1","d":150,"k":"","f":""},{"c":"1","d":150,"k":"armored","f":"鎧甲"},{"c":"2","d":243,"k":"","f":""},{"c":"2","d":244,"k":"","f":""},{"c":"2","d":245,"k":"","f":""},{"c":"1","d":249,"k":"","f":""},{"c":"1","d":250,"k":"","f":""},{"c":"2","d":377,"k":"","f":""},{"c":"2","d":378,"k":"","f":""},{"c":"2","d":379,"k":"","f":""},{"c":"2","d":380,"k":"","f":""},{"c":"2","d":381,"k":"","f":""},{"c":"1","d":382,"k":"","f":""},{"c":"1","d":383,"k":"","f":""},{"c":"1","d":384,"k":"","f":""},{"c":"2","d":480,"k":"","f":""},{"c":"2","d":481,"k":"","f":""},{"c":"2","d":482,"k":"","f":""},{"c":"1","d":483,"k":"","f":""},{"c":"1","d":483,"k":"origin","f":"起源形態"},{"c":"1","d":484,"k":"","f":""},{"c":"1","d":484,"k":"origin","f":"起源形態"},{"c":"2","d":485,"k":"","f":""},{"c":"2","d":486,"k":"","f":""},{"c":"1","d":487,"k":"altered","f":"別種形態"},{"c":"1","d":487,"k":"origin","f":"起源形態"},{"c":"2","d":488,"k":"","f":""},{"c":"2","d":638,"k":"","f":""},{"c":"2","d":639,"k":"","f":""},{"c":"2","d":640,"k":"","f":""},{"c":"2","d":641,"k":"incarnate","f":"化身形態"},{"c":"2","d":641,"k":"therian","f":"靈獸形態"},{"c":"2","d":642,"k":"incarnate","f":"化身形態"},{"c":"2","d":642,"k":"therian","f":"靈獸形態"},{"c":"1","d":643,"k":"","f":""},{"c":"1","d":644,"k":"","f":""},{"c":"2","d":645,"k":"incarnate","f":"化身形態"},{"c":"2","d":645,"k":"therian","f":"靈獸形態"},{"c":"1","d":646,"k":"","f":""},{"c":"1","d":646,"k":"black","f":"闇黑"},{"c":"1","d":646,"k":"white","f":"焰白"},{"c":"1","d":716,"k":"","f":""},{"c":"1","d":717,"k":"","f":""},{"c":"1","d":718,"k":"p50","f":"50%形態"},{"c":"1","d":718,"k":"p10","f":"10%形態"},{"c":"1","d":718,"k":"complete","f":"完全體形態"},{"c":"2","d":785,"k":"","f":""},{"c":"2","d":786,"k":"","f":""},{"c":"2","d":787,"k":"","f":""},{"c":"2","d":788,"k":"","f":""},{"c":"1","d":789,"k":"","f":""},{"c":"1","d":790,"k":"","f":""},{"c":"1","d":791,"k":"","f":""},{"c":"1","d":792,"k":"","f":""},{"c":"U","d":793,"k":"","f":""},{"c":"U","d":794,"k":"","f":""},{"c":"U","d":795,"k":"","f":""},{"c":"U","d":796,"k":"","f":""},{"c":"U","d":797,"k":"","f":""},{"c":"U","d":798,"k":"","f":""},{"c":"U","d":799,"k":"","f":""},{"c":"1","d":800,"k":"","f":""},{"c":"1","d":800,"k":"dusk","f":"黃昏之鬃"},{"c":"1","d":800,"k":"dawn","f":"拂曉之翼"},{"c":"1","d":800,"k":"ultra","f":"究極"},{"c":"U","d":803,"k":"","f":""},{"c":"U","d":804,"k":"","f":""},{"c":"U","d":805,"k":"","f":""},{"c":"U","d":806,"k":"","f":""},{"c":"1","d":888,"k":"","f":""},{"c":"1","d":888,"k":"crowned","f":"劍之王"},{"c":"1","d":889,"k":"","f":""},{"c":"1","d":889,"k":"crowned","f":"盾之王"},{"c":"1","d":890,"k":"","f":""},{"c":"2","d":891,"k":"","f":""},{"c":"2","d":892,"k":"single","f":"一擊流"},{"c":"2","d":892,"k":"rapid","f":"連擊流"},{"c":"2","d":894,"k":"","f":""},{"c":"2","d":895,"k":"","f":""},{"c":"2","d":896,"k":"","f":""},{"c":"2","d":897,"k":"","f":""},{"c":"1","d":898,"k":"","f":""},{"c":"1","d":898,"k":"ice","f":"騎白馬"},{"c":"1","d":898,"k":"shadow","f":"騎黑馬"},{"c":"2","d":905,"k":"incarnate","f":"化身形態"},{"c":"2","d":905,"k":"therian","f":"靈獸形態"},{"c":"2","d":1001,"k":"","f":""},{"c":"2","d":1002,"k":"","f":""},{"c":"2","d":1003,"k":"","f":""},{"c":"2","d":1004,"k":"","f":""},{"c":"1","d":1007,"k":"","f":""},{"c":"1","d":1008,"k":"","f":""},{"c":"2","d":1014,"k":"","f":""},{"c":"2","d":1015,"k":"","f":""},{"c":"2","d":1016,"k":"","f":""},{"c":"2","d":1017,"k":"teal","f":"碧草面具"},{"c":"2","d":1017,"k":"wellspring","f":"水井面具"},{"c":"2","d":1017,"k":"hearthflame","f":"火灶面具"},{"c":"2","d":1017,"k":"cornerstone","f":"礎石面具"},{"c":"1","d":1024,"k":"normal","f":"普通形態"},{"c":"1","d":1024,"k":"terastal","f":"太晶形態"},{"c":"1","d":1024,"k":"stellar","f":"星晶形態"}];</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+function h(tag,props,...kids){const e=document.createElement(tag);if(props)for(const k in props){const v=props[k];if(k==='class')e.className=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k==='text')e.textContent=v;else if(v===true)e.setAttribute(k,'');else if(v!==false&&v!=null)e.setAttribute(k,v)}for(const c of kids.flat())if(c!=null)e.append(c);return e}
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const a=s.split('-').map(Number);return new Date(a[0],a[1]-1,a[2])};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const DEX=window.DEX||[];
+
+/* ---------- pixel icons (original art) ---------- */
+const ICONS={
+ spark:['...X...','...X...','..XXX..','XXXXXXX','..XXX..','...X...','...X...'],
+ cal:['.X.....X.','XXXXXXXXX','X.......X','X.X.X.X.X','X.......X','X.X.X.X.X','X.......X','XXXXXXXXX'],
+ gem:['..XXXXX..','.XXggXXX.','XXXXXXXXX','.XXXXXXX.','..XXXXX..','...XXX...','....X....'],
+ cog:['.X.X.X.','XXXXXXX','.XX.XX.','XXX.XXX','.XX.XX.','XXXXXXX','.X.X.X.']
+};
+const NS='http://www.w3.org/2000/svg';
+function pix(name){
+  const rows=ICONS[name],w=rows[0].length,hh=rows.length;
+  const s=document.createElementNS(NS,'svg');
+  s.setAttribute('viewBox','0 0 '+w+' '+hh);s.setAttribute('shape-rendering','crispEdges');s.setAttribute('class','ic');s.setAttribute('aria-hidden','true');
+  s.style.width=(w/hh*1.25)+'em';
+  rows.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='X'||c==='g'){const el=document.createElementNS(NS,'rect');el.setAttribute('x',x);el.setAttribute('y',y);el.setAttribute('width',1);el.setAttribute('height',1);el.setAttribute('fill',c==='g'?'var(--gold)':'currentColor');s.append(el)}}));
+  return s;
+}
+document.querySelectorAll('[data-ic]').forEach(el=>el.replaceWith(pix(el.dataset.ic)));
+$('logo').replaceWith(pix('spark'));
+
+/* ---------- constants & state ---------- */
+const MODES=[
+  {k:'good',n:'好友 Good',f:1},{k:'great',n:'超級好友 Great',f:2},{k:'ultra',n:'特級好友 Ultra',f:3},
+  {k:'best',n:'摯友 Best',f:5},{k:'lucky',n:'幸運交換 Lucky',f:12}];
+const modeOf=k=>MODES.find(m=>m.k===k)||MODES[3];
+const probOf=k=>1/Math.pow(16-modeOf(k).f,3);
+const THEMES=[
+  {k:'night',n:'夜空紫',c:['#1b1633','#2a2250','#9d7bff','#ffd84a']},
+  {k:'cream',n:'奶油橘',c:['#fff3d6','#fffdf4','#ef6c4d','#d99a00']},
+  {k:'mint',n:'薄荷森林',c:['#d6f3df','#f3fff6','#2fa36b','#c99200']},
+  {k:'ocean',n:'海洋藍',c:['#d3ebfb','#f1faff','#2f7de1','#c98f00']},
+  {k:'sakura',n:'櫻花粉',c:['#ffdfeb','#fff7fa','#e84f93','#c98400']},
+  {k:'handheld',n:'掌機綠',c:['#9bbc0f','#bcd44a','#306230','#0f380f']}];
+const state={days:{},shinies:{},settings:{theme:'night',mode:'best',pix:true,pxsize:40}};
+let today=ymd(new Date()),sel=today,cur=parse(today);cur.setDate(1);
+let db=null,base='',assets=null,usingDb=false;
+const LS='shiny-diary-v1';
+
+/* ---------- storage ---------- */
+function loadLocal(){try{const r=JSON.parse(localStorage.getItem(LS)||'null');if(r){state.days=r.days||{};state.shinies=r.shinies||{};Object.values(state.shinies).forEach(norm);Object.assign(state.settings,r.settings||{})}}catch(e){}}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){toast('本機空間不足，圖片可能沒存到')}}
+function fail(){toast('儲存失敗，請稍後再試')}
+function saveDay(date){
+  const es=state.days[date]||[];
+  if(!es.length)delete state.days[date];
+  if(!db){saveLocal();return}
+  const ref=db.doc(base+'days/'+date);
+  Promise.resolve(es.length?ref.set({entries:es}):ref.delete()).catch(fail);
+}
+function saveShiny(id){
+  const s=state.shinies[id];
+  if(!db){saveLocal();return}
+  const ref=db.doc(base+'shinies/'+id);
+  Promise.resolve(s?ref.set(s):ref.delete()).catch(fail);
+}
+function saveSettings(){
+  if(!db){saveLocal();return}
+  Promise.resolve(db.doc(base+'settings/main').set(state.settings)).catch(fail);
+}
+function setModeText(m){$('mode').textContent=m==='db'?'資料自動儲存在你的帳號，換裝置也看得到':'目前是本機儲存：資料只存在這個瀏覽器'}
+let tt;function toast(t){const el=$('toast');el.textContent=t;el.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>el.style.opacity=0,2600)}
+
+/* ---------- pokédex lookup + catalog ---------- */
+const CAT=window.CAT||[];
+const dexName=n=>DEX[n-1]?DEX[n-1][0]:'';
+const dexNo=n=>'#'+String(n).padStart(3,'0');
+const formsOf=d=>CAT.filter(c=>c.d===d);
+const catName=c=>dexName(c.d)+(c.f?'（'+c.f+'）':'');
+function findShiny(name,dex,form){
+  const all=Object.values(state.shinies);
+  if(dex){const f=form||'';return all.find(x=>x.dex===dex&&(x.form||'')===f)||all.find(x=>!x.dex&&x.name===name)||null}
+  return all.find(x=>x.name===name)||null;
+}
+const EMPTY=()=>({count:0,hundoAts:[]});
+function norm(s){
+  s.hundoAts=Array.isArray(s.hundoAts)?s.hundoAts.slice():(s.hundoAt!=null?[s.hundoAt]:[]);
+  delete s.hundoAt;s.count=s.count||0;s.bc=s.bc||0;
+  if(!s.raid)s.raid=(s.raidH>0?'non':(s.puH>0?'pur':''));
+  s.hbc=Array.isArray(s.hbc)?s.hbc.slice():[];while(s.hbc.length<s.hundoAts.length)s.hbc.push(0);s.hbc.length=s.hundoAts.length;
+  if(s.p){s.p.count=s.p.count||0;if(!Array.isArray(s.p.hundoAts))s.p.hundoAts=[]}
+  return s;
+}
+const stOf=(s,pur)=>s;
+function stW(s,pur){return s}
+const lastH=t=>t.hundoAts.length?Math.max.apply(null,t.hundoAts):0;
+const sinceLast=t=>Math.max(0,t.count-lastH(t));
+const SHARE=new Set([646,800,888,889]);
+function grpStat(r){
+  const rs=SHARE.has(r.dex)?Object.values(state.shinies).filter(x=>x.dex===r.dex):(curRec(r)?[curRec(r)]:[]);
+  return {h:rs.reduce((a,x)=>a+x.hundoAts.length,0),bh:rs.reduce((a,x)=>a+x.hbc.reduce((m,n)=>m+(n?1:0),0),0)};
+}
+function sibOf(dex){return SHARE.has(dex)?Object.values(state.shinies).find(x=>x.dex===dex)||null:null}
+function setShared(s,o){
+  const rs=SHARE.has(s.dex)?Object.values(state.shinies).filter(x=>x.dex===s.dex):[s];
+  let c=o.count!==undefined?o.count:(s.count||0),b=o.bc!==undefined?o.bc:(s.bc||0);
+  c=Math.max(0,c);b=Math.max(0,b);
+  if(o.count!==undefined)c=Math.max(c,rs.reduce((a,x)=>a+x.hundoAts.length,0));
+  if(o.count!==undefined&&b>c)b=c;
+  if(o.bc!==undefined&&c<b)c=b;
+  rs.forEach(x=>{x.count=c;x.bc=b;saveShiny(x.id)});
+}
+const adjCount=(s,d)=>setShared(s,{count:Math.max(0,(s.count||0)+d)});
+function nextSlot(s){
+  const rs=SHARE.has(s.dex)?Object.values(state.shinies).filter(x=>x.dex===s.dex):[s];
+  const last=rs.reduce((m,x)=>Math.max(m,...x.hundoAts,0),0);
+  if(s.count<last+1)setShared(s,{count:last+1});
+}
+function newShiny(name,dex,form){
+  const id=dex?'s'+dex+(form?'_'+form:''):'s'+uid();
+  const s={id:id,name:name,dex:dex||null,form:form||'',count:0,hundoAts:[],hbc:[],raid:'',bc:0,mode:state.settings.mode};
+  const sb=sibOf(dex);if(sb){s.count=sb.count;s.bc=sb.bc||0}
+  state.shinies[id]=s;return s;
+}
+function avatar(size,s,dex){
+  const a=h('div',{class:'av '+size});
+  if(s&&s.img){a.append(h('img',{src:s.img,alt:s.name||''}))}
+  else{a.append(pix('spark'));if(dex)a.append(dexNo(dex))}
+  return a;
+}
+function makePicker(input,box,formSel,skip){
+  let chosen=null;
+  const fOf=d=>formsOf(d).filter(c=>!(skip&&skip.has(d+'_'+c.k)));
+  const exact=t=>{
+    if(/^#?\d{1,4}$/.test(t)){const n=+t.replace('#','');return n>=1&&n<=DEX.length?n:null}
+    const l=t.toLowerCase(),i=DEX.findIndex(d=>d[0]===t||d[1].toLowerCase()===l);return i>=0?i+1:null;
+  };
+  function fillForms(){
+    if(!formSel)return;
+    const prev=formSel.value,fs=chosen?fOf(chosen):[];
+    formSel.replaceChildren();
+    if(fs.length>1||(fs.length===1&&fs[0].k)){
+      fs.forEach(c=>formSel.append(h('option',{value:c.k},c.f||'一般形態')));
+      if(fs.some(c=>c.k===prev))formSel.value=prev;
+      formSel.hidden=false;
+    }else formSel.hidden=true;
+  }
+  function show(){
+    const t=input.value.trim();box.replaceChildren();chosen=exact(t);
+    if(chosen){
+      const s=findShiny(dexName(chosen),chosen,'');
+      box.append(h('div',{class:'pv'},avatar('s',s,chosen),h('div',null,h('b',{text:dexNo(chosen)+' '+dexName(chosen)}),h('br'),h('small',{text:DEX[chosen-1][1]}))));
+    }
+    fillForms();
+    if(t&&!/^#?\d+$/.test(t)){
+      const l=t.toLowerCase();let c=0;
+      for(let i=0;i<DEX.length&&c<6;i++){
+        if(i+1===chosen)continue;
+        if(DEX[i][0].includes(t)||DEX[i][1].toLowerCase().includes(l)){c++;
+          box.append(h('button',{class:'sg',type:'button',onclick:()=>{input.value=DEX[i][0];show()}},dexNo(i+1)+' '+DEX[i][0]))}
+      }
+    }else if(/^#?\d+$/.test(t)&&!chosen){box.append(h('span',{class:'note',text:'找不到這個編號（1～'+DEX.length+'）'}))}
+  }
+  input.addEventListener('input',show);
+  return{
+    get(){
+      const t=input.value.trim();
+      if(!chosen)return{name:t,dex:null,form:''};
+      const k=(formSel&&!formSel.hidden)?formSel.value:'';
+      const c=fOf(chosen).find(x=>x.k===k);
+      return{name:c?catName(c):dexName(chosen),dex:chosen,form:k};
+    },
+    clear(){input.value='';box.replaceChildren();chosen=null;fillForms()},
+    refresh:show};
+}
+const calPick=makePicker($('pokemon'),$('pokeBox'),$('formSel'),new Set(['646_black','646_white','800_dusk','800_dawn','800_ultra','888_crowned','889_crowned']));
+const newPick=makePicker($('newName'),$('newBox'),$('newForm'));
+
+/* ---------- calendar ---------- */
+function renderToday(){
+  const es=state.days[today]||[],left=es.filter(e=>!e.done);
+  const bar=$('todayBar');bar.replaceChildren();
+  const d=parse(today);
+  bar.append('▶ '+(d.getMonth()+1)+'/'+d.getDate()+' 今天');
+  if(!es.length)bar.append(h('small',{text:'今天還沒有安排，點這裡新增'}));
+  else if(left.length)bar.append(h('small',{text:'還有 '+left.length+' 位要交換：'+left.map(e=>e.friend).join('、')}));
+  else bar.append(h('small',{text:'今天的交換都完成了 ★'}));
+}
+const addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const isWeek=()=>(state.settings.calView||'week')==='week';
+function renderCal(){
+  const wk=isWeek(),g=$('grid');g.replaceChildren();
+  g.classList.toggle('wv',wk);$('wkHead').hidden=wk;
+  $('vWeek').setAttribute('aria-pressed',String(wk));$('vMonth').setAttribute('aria-pressed',String(!wk));
+  const pick=key=>{sel=key;renderCal();renderDay();$('dayPanel').scrollIntoView({behavior:'smooth',block:'start'})};
+  if(wk){
+    const sd=parse(sel),st=addDays(sd,-sd.getDay()),en=addDays(st,6);
+    $('monthTitle').textContent=st.getFullYear()+' 年 '+(st.getMonth()+1)+'/'+st.getDate()+' – '+(en.getMonth()+1)+'/'+en.getDate();
+    for(let i=0;i<7;i++){
+      const d=addDays(st,i),key=ymd(d),es=state.days[key]||[];
+      g.append(h('button',{class:'wrow'+(key===today?' today':'')+(key===sel?' sel':''),type:'button','aria-label':(d.getMonth()+1)+'月'+d.getDate()+'日，'+es.length+'筆',onclick:()=>pick(key)},
+        h('div',{class:'wd'},h('b',{text:String(d.getDate())}),h('small',{text:'週'+'日一二三四五六'[d.getDay()]})),
+        h('div',{class:'wl'},wkExtra(key),es.length?es.map(e=>h('div',{class:'we'+(e.done?' done':'')},(e.done?'✓ ':'○ ')+e.friend,e.remote?h('span',{class:'rtag',text:'遠距'}):null,e.steal?h('span',{class:'rtag stag',text:'偷'}):null,e.pokemon?h('span',{class:'p',text:' · '+e.pokemon}):null)):h('div',{class:'wempty',text:'—'}))));
+    }
+    return;
+  }
+  $('monthTitle').textContent=cur.getFullYear()+' 年 '+(cur.getMonth()+1)+' 月';
+  const off=cur.getDay(),n=new Date(cur.getFullYear(),cur.getMonth()+1,0).getDate();
+  for(let i=0;i<off;i++)g.append(h('div'));
+  for(let d=1;d<=n;d++){
+    const key=cur.getFullYear()+'-'+pad(cur.getMonth()+1)+'-'+pad(d);
+    const es=state.days[key]||[];
+    const all=es.length>0&&es.every(e=>e.done);
+    g.append(h('button',{class:'cell'+(key===today?' today':'')+(key===sel?' sel':'')+(all?' alldone':''),type:'button','aria-label':(cur.getMonth()+1)+'月'+d+'日，'+es.length+'筆',
+      onclick:()=>pick(key)},
+      h('span',{class:'num',text:String(d)}),
+      es.slice(0,3).map(e=>h('span',{class:'chip'+(e.done?' done':''),text:e.friend})),
+      es.length>3?h('span',{class:'more',text:'+'+(es.length-3)}):null,
+      es.some(e=>e.remote)?h('span',{class:'rd',text:'遠距'}):null,es.some(e=>e.steal)?h('span',{class:'rd st',text:'偷'}):null,cellExtra(key)));
+  }
+}
+let addPokeFor=null;
+function pokeEditor(e){
+  const inp=h('input',{class:'inp',placeholder:'寶可夢：編號或名稱','aria-label':'補上寶可夢'}),box=h('div',{class:'pbox'}),fs=h('select',{class:'inp',hidden:'','aria-label':'形態'});
+  const pk=makePicker(inp,box,fs,new Set(['646_black','646_white','800_dusk','800_dawn','800_ultra','888_crowned','889_crowned']));
+  const ok=h('button',{class:'btn',type:'button',onclick:()=>{
+    const p=pk.get();if(!p.name){toast('請先選一隻寶可夢');return}
+    const wasDone=!!e.done;e.pokemon=p.name;if(p.dex)e.dex=p.dex;if(p.form)e.form=p.form;
+    addPokeFor=null;
+    if(wasDone){e.done=false;e.counted=false;saveDay(sel);toggle(sel,e.id)}else{saveDay(sel);render(true)}
+    toast('已補上「'+p.name+'」');
+  }},'確定'),no=h('button',{class:'btn',type:'button',onclick:()=>{addPokeFor=null;renderDay()}},'取消');
+  const li=h('li',{class:'peli'},h('div',{class:'hint',text:'幫 '+e.friend+' 補上寶可夢'}),inp,box,fs,h('div',{class:'prow'},ok,no));
+  setTimeout(()=>inp.focus(),0);return li;
+}
+function renderDay(){
+  const d=parse(sel);renderDayExtra();
+  $('dayTitle').textContent=(d.getMonth()+1)+' 月 '+d.getDate()+' 日（週'+'日一二三四五六'[d.getDay()]+'）'+(sel===today?' · 今天':'')+((state.days[sel]||[]).some(e=>e.remote)?' · 遠距 1/1':'');
+  const es=state.days[sel]||[],ul=$('list');ul.replaceChildren();
+  if(!es.length){ul.append(h('li',{class:'empty',text:'這天還沒有安排，在下面新增要交換的朋友吧'}));return}
+  es.forEach(e=>{
+    const s=e.pokemon?findShiny(e.pokemon,e.dex,e.form):null;
+    ul.append(h('li',{class:'item'+(e.done?' done':'')},
+      h('button',{class:'tick',type:'button',role:'checkbox','aria-checked':String(!!e.done),'aria-label':'已交換 '+e.friend,onclick:()=>toggle(sel,e.id)},e.done?'✓':''),
+      h('div',{class:'txt'},h('b',{text:e.friend}),e.remote?h('span',{class:'rtag',text:'遠距'}):null,e.steal?h('span',{class:'rtag stag',text:'偷次數'}):null,e.pokemon?h('span',{class:'pk',text:' · '+(e.dex?dexNo(e.dex)+' ':'')+e.pokemon}):null,e.note?h('div',{class:'note',text:e.note}):null),
+      e.pokemon?null:h('button',{class:'eh',type:'button','aria-label':'補上寶可夢',onclick:()=>{addPokeFor=e.id;renderDay()}},'＋寶可夢'),
+      h('button',{class:'eh stb'+(e.steal?' on':''),type:'button',role:'checkbox','aria-checked':String(!!e.steal),'aria-label':'偷次數',onclick:()=>{e.steal=!e.steal;if(!e.steal)delete e.steal;saveDay(sel);render(true)}},(e.steal?'☑ ':'☐ ')+'偷'),
+      e.pokemon?h('button',{class:'eh'+(e.hundo?' on':''),type:'button','aria-pressed':String(!!e.hundo),'aria-label':'這隻換到色百',onclick:()=>entryHundo(sel,e.id)},'色百'):null,
+      e.pokemon?h('button',{class:'eh bcb'+(e.bc?' on':''),type:'button',role:'checkbox','aria-checked':String(!!e.bc),'aria-label':'這次有換到色背',onclick:()=>entryBc(sel,e.id)},(e.bc?'☑ ':'☐ ')+'色背'):null,
+      h('button',{class:'x',type:'button','aria-label':'刪除',onclick:()=>removeEntry(sel,e.id)},'✕')));
+    if(addPokeFor===e.id&&!e.pokemon)ul.append(pokeEditor(e));
+  });
+}
+function allFriends(){
+  const out=[],seen=new Set(),add=n=>{n=(n||'').trim();if(n&&!seen.has(n)){seen.add(n);out.push(n)}};
+  (state.settings.friends||[]).forEach(add);
+  Object.keys(state.days).sort().reverse().forEach(d=>(state.days[d]||[]).slice().reverse().forEach(e=>add(e.friend)));
+  return out;
+}
+function rememberFriend(n){
+  n=(n||'').trim();if(!n)return;
+  const l=[n].concat((state.settings.friends||[]).filter(x=>x!==n)).slice(0,300);
+  state.settings.friends=l;saveSettings();
+}
+function renderFriendSug(){
+  const q=$('friend').value.replace(/\s+/g,'').toLowerCase(),box=$('friendSug');box.replaceChildren();
+  if(!q)return;
+  allFriends().filter(n=>{const l=n.replace(/\s+/g,'').toLowerCase();return l.includes(q)&&l!==q}).slice(0,8)
+    .forEach(n=>box.append(h('button',{class:'sg',type:'button',onclick:()=>{$('friend').value=n;renderFriendSug();$('pokemon').focus()}},n)));
+}
+['input','keyup','compositionupdate','compositionend','change','focus'].forEach(ev=>$('friend').addEventListener(ev,()=>setTimeout(renderFriendSug,0)));
+function renderLists(){renderFriendSug()}
+function toggle(date,id){
+  const e=(state.days[date]||[]).find(x=>x.id===id);if(!e)return;
+  e.done=!e.done;
+  const name=(e.pokemon||'').trim();
+  if(name){
+    let s=findShiny(name,e.dex,e.form);
+    if(e.done){
+      if(!s)s=newShiny(name,e.dex,e.form);
+      adjCount(s,1);e.counted=true;saveShiny(s.id);
+      toast('「'+name+'」亮晶晶紀錄 +1');
+    }else{
+      if(e.hundo)dropEntryHundo(e,s);
+
+      if(e.counted){if(s){if(s.count>0)adjCount(s,-1)}e.counted=false}
+    }
+    syncBc(e,findShiny(name,e.dex,e.form));
+  }
+  saveDay(date);render(true);
+}
+function syncBc(e,s){
+  if(!s)return;
+  const want=!!(e.done&&e.bc&&e.pokemon);
+  if(want&&!e.bcc){setShared(s,{bc:(s.bc||0)+1});e.bcc=true}
+  else if(!want&&e.bcc){setShared(s,{bc:(s.bc||0)-1});e.bcc=false}
+}
+function dropEntryHundo(e,s){
+  if(s){const i=s.hundoAts.indexOf(e.hundoAt);if(i>=0){s.hundoAts.splice(i,1);s.hbc.splice(i,1)}saveShiny(s.id)}
+  e.hundo=false;delete e.hundoAt;
+}
+function entryBc(date,id){
+  let e=(state.days[date]||[]).find(x=>x.id===id);if(!e||!e.pokemon)return;
+  if(!e.done){toggle(date,id);e=(state.days[date]||[]).find(x=>x.id===id)}
+  const s=findShiny(e.pokemon,e.dex,e.form);if(!s)return;
+  e.bc=!e.bc;syncBc(e,s);
+  if(e.hundo){const i=s.hundoAts.indexOf(e.hundoAt);if(i>=0){s.hbc[i]=e.bc?1:0;saveShiny(s.id)}}
+  toast(e.bc?'「'+e.pokemon+'」有色背 ★':'已取消這次的色背');
+  saveDay(date);render(true);
+}
+function entryHundo(date,id){
+  let e=(state.days[date]||[]).find(x=>x.id===id);if(!e||!e.pokemon)return;
+  if(!e.done){toggle(date,id);e=(state.days[date]||[]).find(x=>x.id===id)}
+  const s=findShiny(e.pokemon,e.dex,e.form);if(!s)return;
+  if(e.hundo){dropEntryHundo(e,s);toast('已取消這隻的色百')}
+  else{nextSlot(s);s.hundoAts.push(s.count);s.hbc.push(e.bc?1:0);e.hundo=true;e.hundoAt=s.count;saveShiny(s.id);toast('恭喜！「'+e.pokemon+'」換到色百 ★')}
+  saveDay(date);render(true);
+}
+function removeEntry(date,id){
+  state.days[date]=(state.days[date]||[]).filter(x=>x.id!==id);
+  saveDay(date);render(true);
+}
+$('addForm').addEventListener('submit',ev=>{
+  ev.preventDefault();
+  const friend=$('friend').value.trim();if(!friend)return;
+  const p=calPick.get(),note=$('note').value.trim();
+  const n=1;
+  const start=parse(sel);
+  for(let i=0;i<n;i++){
+    const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),key=ymd(d);
+    const e={id:uid(),friend:friend,pokemon:p.name,note:note,done:false};
+    rememberFriend(friend);
+    if($('addBc').checked&&p.name)e.bc=true;
+    if($('addSteal').checked)e.steal=true;
+    if($('addRemote').checked){
+      if((state.days[key]||[]).some(x=>x.remote)){toast('這天已經有 1 次遠距了，一天只能 1 次');return}
+      e.remote=true;
+    }
+    if(p.dex)e.dex=p.dex;
+    if(p.form)e.form=p.form;
+    (state.days[key]=state.days[key]||[]).push(e);
+    saveDay(key);
+  }
+  $('friend').value='';calPick.clear();$('note').value='';$('addBc').checked=false;$('addSteal').checked=false;$('addRemote').checked=false;
+  render(true);toast('已新增');
+});
+$('prev').onclick=()=>{if(isWeek()){sel=ymd(addDays(parse(sel),-7));cur=parse(sel);cur.setDate(1);render(true)}else{cur=new Date(cur.getFullYear(),cur.getMonth()-1,1);renderCal()}};
+$('next').onclick=()=>{if(isWeek()){sel=ymd(addDays(parse(sel),7));cur=parse(sel);cur.setDate(1);render(true)}else{cur=new Date(cur.getFullYear(),cur.getMonth()+1,1);renderCal()}};
+function setCalView(v){state.settings.calView=v;if(v==='month'){cur=parse(sel);cur.setDate(1)}saveSettings();render(true)}
+$('vWeek').onclick=()=>setCalView('week');$('vMonth').onclick=()=>setCalView('month');
+$('goToday').onclick=()=>{today=ymd(new Date());sel=today;cur=parse(today);cur.setDate(1);render(true)};
+function openToday(){sel=today;cur=parse(today);cur.setDate(1);renderCal();renderDay();$('dayPanel').scrollIntoView({behavior:'smooth',block:'start'})}
+$('todayBar').onclick=openToday;
+$('todayBar').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openToday()}};
+
+/* ---------- odds ---------- */
+const fmtPct=x=>{const p=x*100;return (p>=10?p.toFixed(1):p>=1?p.toFixed(2):p.toFixed(3))+'%'};
+const cumProb=(p,n)=>n<=0?0:-Math.expm1(n*Math.log1p(-p));
+const needFor=(p,q)=>Math.ceil(Math.log(1-q)/Math.log1p(-p));
+
+/* ---------- shiny tracker ---------- */
+const GENT={1:'第一世代｜關都',2:'第二世代｜城都',3:'第三世代｜豐緣',4:'第四世代｜神奧',5:'第五世代｜合眾',6:'第六世代｜卡洛斯',7:'第七世代｜阿羅拉',8:'第八世代｜伽勒爾、洗翠',9:'第九世代｜帕底亞'};
+const BASE=[
+[1,'1','超夢',150,''],
+[1,'2','急凍鳥',144,''],[1,'2','閃電鳥',145,''],[1,'2','火焰鳥',146,''],
+[2,'1','洛奇亞',249,''],[2,'1','鳳王',250,''],
+[2,'2','雷公',243,''],[2,'2','炎帝',244,''],[2,'2','水君',245,''],
+[3,'1','蓋歐卡',382,''],[3,'1','固拉多',383,''],[3,'1','烈空坐',384,''],
+[3,'2','雷吉洛克',377,''],[3,'2','雷吉艾斯',378,''],[3,'2','雷吉斯奇魯',379,''],[3,'2','拉帝亞斯',380,''],[3,'2','拉帝歐斯',381,''],
+[4,'1','帝牙盧卡',483,''],[4,'1','帝牙盧卡（起源）',483,'origin'],[4,'1','帕路奇亞',484,''],[4,'1','帕路奇亞（起源）',484,'origin'],[4,'1','騎拉帝納（別種）',487,'altered'],[4,'1','騎拉帝納（起源）',487,'origin'],
+[4,'2','由克希',480,''],[4,'2','艾姆利多',481,''],[4,'2','亞克諾姆',482,''],[4,'2','席多藍恩',485,''],[4,'2','雷吉奇卡斯',486,''],[4,'2','克雷色利亞',488,''],
+[5,'1','萊希拉姆',643,''],[5,'1','捷克羅姆',644,''],[5,'1','酋雷姆',646,''],[5,'1','闇黑酋雷姆',646,'black'],[5,'1','焰白酋雷姆',646,'white'],
+[5,'2','勾帕路翁',638,''],[5,'2','代拉基翁',639,''],[5,'2','畢力吉翁',640,''],
+[5,'2','龍捲雲（化身）',641,'incarnate'],[5,'2','龍捲雲（靈獸）',641,'therian'],[5,'2','雷電雲（化身）',642,'incarnate'],[5,'2','雷電雲（靈獸）',642,'therian'],[5,'2','土地雲（化身）',645,'incarnate'],[5,'2','土地雲（靈獸）',645,'therian'],
+[6,'1','哲爾尼亞斯',716,''],[6,'1','伊裴爾塔爾',717,''],
+[7,'1','索爾迦雷歐',791,''],[7,'1','露奈雅拉',792,''],[7,'1','奈克洛茲瑪',800,''],[7,'1','奈克洛茲瑪（黃昏之鬃）',800,'dusk'],[7,'1','奈克洛茲瑪（拂曉之翼）',800,'dawn'],
+[7,'2','卡璞・鳴鳴',785,''],[7,'2','卡璞・蝶蝶',786,''],[7,'2','卡璞・哞哞',787,''],[7,'2','卡璞・鰭鰭',788,''],
+[8,'1','蒼響（百戰勇者）',888,''],[8,'1','蒼響（劍之王）',888,'crowned'],[8,'1','藏瑪然特（百戰勇者）',889,''],[8,'1','藏瑪然特（盾之王）',889,'crowned'],
+[8,'2','雷吉艾勒奇',894,''],[8,'2','雷吉鐸拉戈',895,''],[8,'2','眷戀雲（化身）',905,'incarnate'],[8,'2','眷戀雲（靈獸）',905,'therian'],
+[8,'2','急凍鳥（伽勒爾）',144,'galar'],[8,'2','閃電鳥（伽勒爾）',145,'galar'],[8,'2','火焰鳥（伽勒爾）',146,'galar'],
+[0,'U','虛吾伊德',793,''],[0,'U','爆肌蚊',794,''],[0,'U','費洛美螂',795,''],[0,'U','電束木',796,''],[0,'U','鐵火輝夜',797,''],[0,'U','紙御劍',798,''],[0,'U','惡食大王',799,''],[0,'U','壘磊石',805,''],[0,'U','砰頭小丑',806,''],[0,'U','毒貝比',803,''],[0,'U','四顎針龍',804,'']
+];
+const LV={};CAT.forEach(c=>{LV[c.d]=c.c});
+const genOf=d=>d<=151?1:d<=251?2:d<=386?3:d<=493?4:d<=649?5:d<=721?6:d<=809?7:d<=905?8:9;
+const ui={q:'',f:'all',closed:new Set(),pur:false,open:new Set(),miss:new Set()};
+const same=(x,d,f)=>x.dex===d&&(x.form||'')===(f||'');
+function allRefs(){
+  const recs=Object.values(state.shinies),used=new Set(),refs=[];
+  BASE.forEach(b=>{
+    const rec=recs.find(x=>same(x,b[3],b[4]))||null;if(rec)used.add(rec.id);
+    refs.push({rec:rec,gen:b[0],lv:b[1],key:'b'+b[3]+'_'+b[4],name:b[2],dex:b[3],form:b[4],base:true});
+  });
+  recs.filter(x=>!used.has(x.id)).sort((a,b)=>(a.dex||9999)-(b.dex||9999)).forEach(x=>{
+    let lv=x.lv||(x.dex&&LV[x.dex])||'O';if(!x.dex)lv='O';
+    refs.push({rec:x,gen:lv==='1'||lv==='2'?genOf(x.dex):0,lv:lv,key:x.id,name:x.name||'',dex:x.dex||null,form:x.form||'',base:false});
+  });
+  return refs;
+}
+const refName=r=>r.name;
+const refDex=r=>r.dex;
+function curRec(r){
+  if(r.rec&&state.shinies[r.rec.id])return state.shinies[r.rec.id];
+  if(r.dex)return Object.values(state.shinies).find(x=>same(x,r.dex,r.form))||null;
+  return null;
+}
+function ensure(r){let s=curRec(r);if(!s){s=newShiny(r.name,r.dex,r.form)}r.rec=s;return s}
+function view(r){const x=curRec(r);if(x)return x;const sb=r.dex?sibOf(r.dex):null;return {count:sb?sb.count:0,hundoAts:[],hbc:[],raid:'',bc:sb?(sb.bc||0):0,mode:state.settings.mode}}
+const T=r=>stOf(view(r),ui.pur);
+function passes(r){
+  const t=T(r);
+  const hh=tot(t);
+  if(ui.f==='has'&&!(t.count>0||hh))return false;
+  if(ui.f==='nohit'&&hh)return false;
+  if(ui.f==='hit'&&!hh)return false;
+  if(ui.q){
+    const q=ui.q.toLowerCase().replace('#',''),d=r.dex;
+    const en=d&&DEX[d-1]?DEX[d-1][1].toLowerCase():'';
+    if(!(r.name.toLowerCase().includes(q)||en.includes(q)||(d&&String(d)===q)))return false;
+  }
+  return true;
+}
+const ex=v=>v<1?v.toFixed(3):v.toFixed(2);
+const SHADOW=new Set(['150_','144_','145_','146_','249_','250_','243_','244_','245_','382_','383_','377_','378_','379_','380_','381_','483_','484_','487_altered','485_','486_','488_','641_incarnate','642_incarnate','645_incarnate']);
+const hasShadow=r=>!!r.dex&&SHADOW.has(r.dex+'_'+(r.form||''));
+const pct=(k,n)=>n<=0?'—':k<=0?n+'/0 = 還沒出':n+'/'+k+' = '+(n/k).toFixed(3);
+const tot=t=>t.hundoAts.length+(t.raid==='non'?1:0);
+const bh=t=>t.hbc.reduce((a,b)=>a+(b?1:0),0);
+function setCountBc(r,f,v){
+  const n=parseInt(v);if(isNaN(n)){render(true);return}
+  const x=ensure(r),m=Math.max(0,n);
+  setShared(x,f==='count'?{count:m}:{bc:m});
+  render(true);
+}
+function delHundo(r,i){const s=curRec(r);if(!s||i<0||i>=s.hundoAts.length)return;s.hundoAts.splice(i,1);s.hbc.splice(i,1);saveShiny(s.id);render(true);toast('已刪除這筆色百')}
+function setRaid(r,v){const s=ensure(r);s.raid=v;saveShiny(s.id);render(true)}
+function detailEl(r){
+  const s=view(r),t=s,hc=t.hundoAts.length;
+  const av=h('button',{class:'avb',type:'button','aria-label':'換 '+r.name+' 的圖片',onclick:()=>pickImage(r)},avatar('l',s,r.dex));
+  const en=r.dex&&DEX[r.dex-1]?DEX[r.dex-1][1]:'';
+  const chips=h('div',{class:'hchips'});
+  t.hundoAts.forEach((n,i)=>chips.append(h('span',{class:'hchip'+(t.hbc[i]?' on':'')},'第 '+n+' 隻'+(t.hbc[i]?' · 色百背':''),
+    h('button',{type:'button','aria-label':'刪除第 '+n+' 隻的色百',onclick:()=>delHundo(r,i)},'✕'))));
+  const opts=[['','沒有'],['non','非淨化色百（這隻完成，不用再換）']];
+  if(hasShadow(r))opts.push(['pur','淨化色百（還沒有非淨化，繼續換）']);
+  const sel=h('select',{class:'msel','aria-label':r.name+' 團戰打到的色百',onchange:ev=>setRaid(r,ev.target.value)},
+    opts.map(o=>h('option',{value:o[0],selected:(t.raid||'')===o[0]},o[1])));
+  const dt=h('div',{class:'dt'},
+    h('div',{class:'imgrow'},av,h('div',{class:'imgact'},en?h('div',{text:en}):null,
+      h('button',{type:'button',onclick:()=>pickImage(r)},s.img?'換圖片':'上傳圖片'),s.img?[' · ',h('button',{type:'button',onclick:()=>clearImage(r)},'移除')]:null)),
+    h('div',{class:'hl',text:'交換換到的色百（按錯按 ✕ 刪除）'}),
+    hc?chips:h('p',{class:'zero',text:'還沒有'}),
+    h('div',{class:'addrow'},
+      h('button',{class:'addb',type:'button',onclick:()=>addHundo(r,false)},'＋ 色百'),
+      h('button',{class:'addb',type:'button',onclick:()=>addHundo(r,true)},'＋ 色百背')),
+    h('div',{class:'hl',text:'團戰打到的色百'}),sel);
+  if(t.raid==='pur'&&!tot(t))dt.append(h('p',{class:'warn',text:'⚠ 目前沒有非淨化色百，要繼續換'}));
+  if(!r.base)dt.append(h('button',{class:'delb',type:'button',onclick:()=>delPoke(r)},'🗑 從清單刪除'));
+  return dt;
+}
+function rowEl(r){
+  const s=view(r),t=s,hc=t.hundoAts.length,all=tot(t),isOpen=ui.open.has(r.key),bc=t.bc||0,gs=grpStat(r),gh=SHARE.has(r.dex)?gs.h:hc,b2=SHARE.has(r.dex)?gs.bh:bh(t);
+  const sub=(SHARE.has(r.dex)?'共用 ':'')+'換 '+t.count+' 隻 · 色百 '+gh+' 隻 · 機率 '+pct(gh,t.count)+(t.raid==='non'?' · 團戰色百':'')+(t.raid==='pur'&&!all?' · 淨化色百，繼續換':'');
+  const card=h('article',{class:'sc'+(all?' hit':(t.raid==='pur'?' purc':'')),'data-key':r.key},
+    h('div',{class:'rw'},
+      h('button',{class:'hb',type:'button','aria-label':r.name+' 交換換到色百，加 1（目前 '+hc+'）',onclick:()=>addHundo(r,false)},h('b',{text:'色百'}),h('small',{text:String(hc||(t.raid==='non'?'團':0))})),
+      h('button',{class:'who',type:'button','aria-expanded':String(isOpen),onclick:()=>{isOpen?ui.open.delete(r.key):ui.open.add(r.key);renderShiny()}},
+        avatar('s',curRec(r),r.dex),
+        h('span',{class:'nm'},h('b',{text:r.name}),h('small',{text:(r.dex?dexNo(r.dex)+' · ':'')+sub+(isOpen?' ▲':' ▼')}))),
+      h('div',{class:'ctl'},
+        h('button',{class:'rb',type:'button','aria-label':r.name+' 減 1',onclick:()=>setCountBc(r,'count',t.count-1)},'−'),
+        h('input',{type:'number',min:'0',inputmode:'numeric',value:String(t.count),'aria-label':r.name+' 交換幾隻',onchange:ev=>setCountBc(r,'count',ev.target.value)}),
+        h('button',{class:'rb plus',type:'button','aria-label':r.name+' 加 1',onclick:()=>setCountBc(r,'count',t.count+1)},'+'))),
+    h('div',{class:'bcl'},
+      h('span',{class:'bt',text:'色背'}),
+      h('div',{class:'ctl'},
+        h('button',{class:'rb',type:'button','aria-label':r.name+' 色背 減 1',onclick:()=>setCountBc(r,'bc',bc-1)},'−'),
+        h('input',{type:'number',min:'0',inputmode:'numeric',value:String(bc),'aria-label':r.name+' 色背數量',onchange:ev=>setCountBc(r,'bc',ev.target.value)}),
+        h('button',{class:'rb plus',type:'button','aria-label':r.name+' 色背 加 1',onclick:()=>setCountBc(r,'bc',bc+1)},'+')),
+      h('small',{text:'色違 '+(t.count-bc)+' · 色背 '+bc+' · 色百背 '+b2+' · 機率 '+pct(b2,bc)})));
+  if(isOpen)card.append(detailEl(r));
+  return card;
+}
+function goRow(r){
+  ui.q='';ui.f='all';$('sq').value='';ui.closed.clear();ui.open.add(r.key);
+  document.querySelectorAll('[data-view],.tab').forEach(()=>{});
+  renderShiny();
+  const el=document.querySelector('#shinyList [data-key="'+r.key+'"]');
+  if(el)el.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function renderTotals(){
+  const a={n:0,h:0,b:0,bh:0},seen=new Set();
+  Object.values(state.shinies).forEach(x=>{if(!SHARE.has(x.dex)||!seen.has(x.dex)){a.n+=x.count;a.b+=x.bc||0;if(SHARE.has(x.dex))seen.add(x.dex)}a.h+=x.hundoAts.length;a.bh+=bh(x)});
+  const FUSION=new Set(['646_black','646_white','800_dusk','800_dawn']);
+  const C=[
+    {k:'1',t:'一級神（含團戰淨色百）',rs:[],okf:(v)=>tot(v)>0||v.raid==='pur'},
+    {k:'1f',t:'一級神全形態（非淨化）',rs:[],okf:(v)=>tot(v)>0},
+    {k:'2',t:'二級神（含團戰淨色百）',rs:[],okf:(v)=>tot(v)>0||v.raid==='pur'},
+    {k:'U',t:'究極異獸',rs:[],okf:(v)=>tot(v)>0}];
+  allRefs().forEach(r=>{
+    if(r.lv==='1'){C[1].rs.push(r);if(!FUSION.has(r.dex+'_'+(r.form||'')))C[0].rs.push(r)}
+    else if(r.lv==='2')C[2].rs.push(r);else if(r.lv==='U')C[3].rs.push(r);
+  });
+  const box=$('totals');box.replaceChildren();
+  box.append(h('div',{class:'th',text:'📊 總紀錄'}));
+  box.append(h('div',{class:'tr big'},h('span',{text:'換 '+a.n+' 隻 · 色百 '+a.h+' 隻'}),h('span',{text:'機率 '+pct(a.h,a.n)})));
+  box.append(h('div',{class:'tr'},h('span',{text:'色違 '+(a.n-a.b)+' · 色背 '+a.b}),h('span',{text:'色百背 '+a.bh+' · 機率 '+pct(a.bh,a.b)})));
+  C.forEach(c=>{
+    const done=c.rs.filter(r=>tot(view(r))>0),puOnly=c.rs.filter(r=>tot(view(r))===0&&view(r).raid==='pur');
+    const cnt=c.rs.filter(r=>c.okf(view(r))).length,miss=c.rs.filter(r=>!c.okf(view(r))),total=c.rs.length;
+    const open=ui.miss.has(c.k),bar=h('div',{class:'bar','aria-hidden':'true'});
+    const L=Math.min(total,30);
+    for(let i=0;i<L;i++){const p=(i+0.5)/L*total;bar.append(h('i',{class:p<=done.length?'on':(p<=done.length+puOnly.length?'pu':'')}))}
+    box.append(h('div',{class:'tr'},h('span',{text:c.t}),h('span',{text:cnt+' / '+total+' 隻'})));
+    box.append(bar);
+    const remain=c.k==='1f'||c.k==='U'?c.rs.filter(r=>tot(view(r))===0):miss;
+    if(remain.length){
+      box.append(h('button',{class:'mbtn',type:'button','aria-expanded':String(open),onclick:()=>{open?ui.miss.delete(c.k):ui.miss.add(c.k);renderTotals()}},(open?'▼ ':'▶ ')+'還缺 '+remain.length+' 隻'));
+      if(open)box.append(h('div',{class:'mchips'},remain.map(r=>h('button',{class:'mchip'+(view(r).raid==='pur'?' pu':''),type:'button',onclick:()=>goRow(r)},r.name))));
+    }else box.append(h('div',{class:'hint',text:'✓ 全部集齊'}));
+  });
+  box.append(h('div',{class:'tr note2',text:'粉紅色＝只有團戰淨化色百，還要換非淨化色百。點名字可以直接跳到那一隻。每個形態都要各自有色百，同一隻的各形態共用一個交換數。'}));
+}
+function renderShiny(){
+  const box=$('shinyList');box.replaceChildren();
+  const refs=allRefs();
+  renderTotals();
+  document.querySelectorAll('#filters [data-f]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===ui.f)));
+  const filtering=!!(ui.q||ui.f!=='all');
+  const secs=[];
+  for(let g=1;g<=9;g++)secs.push({id:'g'+g,title:GENT[g],pick:r=>r.gen===g&&(r.lv==='1'||r.lv==='2'),lv:true});
+  secs.push({id:'U',title:'究極異獸',pick:r=>r.lv==='U'});
+  secs.push({id:'O',title:'其他',pick:r=>r.lv==='O'});
+  let any=false;
+  secs.forEach(sec=>{
+    const mine=refs.filter(sec.pick),shown=mine.filter(passes);
+    if(filtering&&!shown.length)return;
+    if(!mine.length&&sec.id==='O')return;
+    any=true;
+    const closed=ui.closed.has(sec.id);
+    box.append(h('button',{class:'sech',type:'button','aria-expanded':String(!closed),onclick:()=>{closed?ui.closed.delete(sec.id):ui.closed.add(sec.id);renderShiny()}},
+      h('span',{text:(closed?'▶ ':'▼ ')+sec.title}),h('small',{text:mine.length?mine.length+' 種':'—'})));
+    if(closed)return;
+    if(!mine.length){box.append(h('p',{class:'zero',text:'尚未開放傳說神獸'}));return}
+    if(sec.lv){
+      [['1','【一級神】'],['2','【二級神】']].forEach(L=>{
+        const items=shown.filter(r=>r.lv===L[0]);
+        if(!items.length&&filtering)return;
+        box.append(h('div',{class:'lvh',text:L[1]}));
+        if(!items.length)box.append(h('p',{class:'zero',text:'無'}));
+        items.forEach(r=>box.append(rowEl(r)));
+      });
+    }else shown.forEach(r=>box.append(rowEl(r)));
+  });
+  if(!any)box.append(h('p',{class:'empty',text:'沒有符合的寶可夢'}));
+}
+function addHundo(r,withBc){
+  const s=ensure(r);
+  nextSlot(s);
+  s.hundoAts.push(s.count);s.hbc.push(withBc?1:0);
+  saveShiny(s.id);render(true);toast('恭喜！第 '+s.count+' 隻換到'+(withBc?'色百背':'色百')+' ★（共 '+s.hundoAts.length+' 隻色百）');
+}
+const armed=new Set();
+function delPoke(r){
+  const s=curRec(r);if(!s)return;
+  if(!armed.has(s.id)){armed.add(s.id);toast('再點一次確認刪除「'+r.name+'」');setTimeout(()=>armed.delete(s.id),3000);return}
+  armed.delete(s.id);delete state.shinies[s.id];saveShiny(s.id);render(true);
+}
+$('shinyForm').addEventListener('submit',ev=>{
+  ev.preventDefault();
+  const p=newPick.get();if(!p.name)return;
+  const lv=p.dex?$('newLv').value:'O';
+  if(p.dex&&BASE.some(b=>b[3]===p.dex&&b[4]===p.form)){toast('「'+p.name+'」已經在清單裡了');return}
+  if(findShiny(p.name,p.dex,p.form)){toast('「'+p.name+'」已經在清單裡了');return}
+  const s=newShiny(p.name,p.dex,p.form);s.lv=lv;saveShiny(s.id);
+  newPick.clear();ui.closed.delete('O');render(true);toast('已新增 '+p.name);
+});
+$('newName').addEventListener('input',()=>{const p=newPick.get();if(p.dex&&LV[p.dex])$('newLv').value=LV[p.dex]});
+$('sq').addEventListener('input',e=>{ui.q=e.target.value.trim();renderShiny()});
+$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){ui.f=b.dataset.f;renderShiny()}});
+
+/* ---------- custom pictures ---------- */
+let imgFor=null;
+function pickImage(r){imgFor=r;$('imgFile').value='';$('imgFile').click()}
+function renderCrop(im,N,c,pix){
+  const cv=document.createElement('canvas');cv.width=cv.height=N;
+  const x=cv.getContext('2d',{willReadFrequently:true});x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
+  const W=im.naturalWidth,H=im.naturalHeight,sx=c.cx-c.side/2,sy=c.cy-c.side/2;
+  const x0=Math.max(sx,0),y0=Math.max(sy,0),x1=Math.min(sx+c.side,W),y1=Math.min(sy+c.side,H);
+  if(x1>x0&&y1>y0)x.drawImage(im,x0,y0,x1-x0,y1-y0,(x0-sx)/c.side*N,(y0-sy)/c.side*N,(x1-x0)/c.side*N,(y1-y0)/c.side*N);
+  if(pix){
+    const d=x.getImageData(0,0,N,N),a=d.data,L=5;
+    for(let i=0;i<a.length;i+=4){a[i]=Math.round(a[i]/255*L)/L*255;a[i+1]=Math.round(a[i+1]/255*L)/L*255;a[i+2]=Math.round(a[i+2]/255*L)/L*255}
+    x.putImageData(d,0,0);
+  }
+  return cv;
+}
+function cropDialog(im){
+  return new Promise(res=>{
+    const N=128,W=im.naturalWidth,H=im.naturalHeight;
+    let zoom=1,mode='fill',cx=W/2,cy=H/2;
+    const cv=h('canvas',{class:'cvp',width:String(N),height:String(N)});
+    const sideOf=()=>(mode==='fit'?Math.max(W,H):Math.min(W,H))/zoom;
+    const ax=(v,len,sd)=>mode==='fit'?Math.min(Math.max(v,0),len):(sd>=len?len/2:Math.min(Math.max(v,sd/2),len-sd/2));
+    const draw=()=>{const sd=sideOf();cx=ax(cx,W,sd);cy=ax(cy,H,sd);const g=cv.getContext('2d');g.clearRect(0,0,N,N);g.drawImage(renderCrop(im,N,{cx,cy,side:sd},false),0,0)};
+    let drag=null;
+    cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId)});
+    cv.addEventListener('pointermove',e=>{if(!drag)return;const k=sideOf()/cv.clientWidth;cx-=(e.clientX-drag.x)*k;cy-=(e.clientY-drag.y)*k;drag={x:e.clientX,y:e.clientY};draw()});
+    const end=()=>{drag=null};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+    const zr=h('input',{type:'range',min:'1',max:'5',step:'0.05',value:'1','aria-label':'放大縮小',oninput:ev=>{zoom=parseFloat(ev.target.value);draw()}});
+    const mk=(k,t)=>h('button',{type:'button',class:'mm',onclick:()=>{mode=k;zr.min=k==='fit'?'0.5':'1';zoom=Math.max(zoom,parseFloat(zr.min));zr.value=String(zoom);cx=W/2;cy=H/2;[...mb.children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));draw()}},t);
+    const f1=mk('fill','填滿（裁切）'),f2=mk('fit','完整放入');f1.dataset.k='fill';f2.dataset.k='fit';f1.setAttribute('aria-pressed','true');f2.setAttribute('aria-pressed','false');
+    const mb=h('div',{class:'mmrow'},f1,f2);
+    const close=v=>{ov.remove();res(v)};
+    const ok=h('button',{type:'button',class:'btn',onclick:()=>{const sd=sideOf(),c=renderCrop(im,N,{cx,cy,side:sd},false);c.toBlob(b=>close(b?{blob:b,dataUrl:c.toDataURL('image/png')}:null),'image/png')}},'確定');
+    const no=h('button',{type:'button',class:'btn gh',onclick:()=>close(null)},'取消');
+    const ov=h('div',{class:'mod',role:'dialog','aria-modal':'true','aria-label':'調整圖片'},
+      h('div',{class:'mbox2'},h('h3',{text:'調整圖片'}),cv,
+        h('p',{class:'hint',text:'用手指拖曳移動位置，下面的滑桿可以放大縮小。'}),zr,mb,
+        h('div',{class:'mrow'},no,ok)));
+    document.body.append(ov);draw();
+  });
+}
+$('imgFile').addEventListener('change',ev=>{
+  const f=ev.target.files&&ev.target.files[0],r=imgFor;if(!f||!r)return;
+  const url=URL.createObjectURL(f),im=new Image();
+  im.onload=async()=>{
+    try{
+      const res=await cropDialog(im);URL.revokeObjectURL(url);if(!res)return;
+      const s=ensure(r);
+      if(db&&assets){const up=await assets.upload(res.blob);s.img=up.url;s.imgId=up.id}
+      else{s.img=res.dataUrl;s.imgId=null}
+      saveShiny(s.id);render(true);toast('圖片已更新');
+    }catch(e){toast('圖片處理失敗，換一張試試')}
+  };
+  im.onerror=()=>{URL.revokeObjectURL(url);toast('圖片處理失敗，換一張試試')};
+  im.src=url;
+});
+function clearImage(r){const s=curRec(r);if(!s)return;delete s.img;delete s.imgId;saveShiny(s.id);render(true)}
+
+/* ---------- plan & events ---------- */
+const DEFAULT_PLAN={5:['週五固定交換（不含遠距） ×3'],6:['跟週六的人換 ×1','回到週五時區，偷週五次數 ×2'],0:['跟週日的人換 ×1（週六晚上去）','豪蘭島（晚上6-8點，還是週五），偷週五次數 ×2'],1:[],2:[],3:[],4:[]};
+function planLines(dow){
+  return [];
+}
+function planLinesOld(dow){
+  const p=state.settings.plan,arr=p&&Array.isArray(p[dow])?p[dow]:DEFAULT_PLAN[dow];
+  return (arr||[]).map(t=>{t=String(t);const m=t.match(/[×＊*]\s*(\d{1,2})|(?:^|\s)[xX]\s*(\d{1,2})/);return{text:t,n:Math.min(12,Math.max(1,m?+(m[1]||m[2]):1))}});
+}
+const tickN=(d,i)=>{const t=state.settings.ticks&&state.settings.ticks[d];return t&&t[i]?t[i]:0};
+function setTick(d,i,k,n){
+  const cur=tickN(d,i),nv=k<cur?k:k+1;
+  const T=Object.assign({},state.settings.ticks||{});
+  const row=Object.assign({},T[d]||{});row[i]=Math.min(nv,n);T[d]=row;
+  const cut=ymd(addDays(new Date(),-100));Object.keys(T).forEach(x=>{if(x<cut)delete T[x]});
+  state.settings.ticks=T;saveSettings();renderDay();renderCal();
+}
+function planProg(d){const ls=planLines(parse(d).getDay());let t=0,n=0;ls.forEach((l,i)=>{t+=l.n;n+=Math.min(l.n,tickN(d,i))});return{total:t,done:n}}
+const fmtDT=iso=>{const m=iso.match(/^\d+-(\d+)-(\d+)T(\d+:\d+)/);return +m[1]+'/'+(+m[2])+' '+m[3]};
+function eventsOn(d){
+  const out=[];
+  (state.settings.events||[]).forEach(ev=>{
+    const a=ev.start.slice(0,10),b=ev.end.slice(0,10);
+    if(d<a||d>b)return;
+    const st=ev.start.slice(11),en=ev.end.slice(11);
+    let when;
+    if(a===b)when=st+' – '+en;else if(d===a)when=st+' 開始';else if(d===b)when='到 '+en+' 結束';else when='全天';
+    out.push({ev,when});
+  });
+  return out;
+}
+function wkExtra(key){
+  const evs=eventsOn(key);
+  if(evs.length)return h('div',{class:'wev',text:'🏆 '+evs.map(x=>x.ev.city).join('、')});
+  const pr=planProg(key);
+  return pr.total?h('div',{class:'wpl',text:'📌 安排 '+pr.done+'/'+pr.total}):null;
+}
+function cellExtra(key){
+  const evs=eventsOn(key);
+  if(evs.length)return h('span',{class:'rd ev',text:'比賽'});
+  const pr=planProg(key);
+  return pr.total?h('span',{class:'rd pl',text:'📌'+pr.done+'/'+pr.total}):null;
+}
+const noteOf=(d,i)=>{const t=state.settings.tnotes&&state.settings.tnotes[d];return t&&t[i]||''};
+function setNote(d,i,v){const T=Object.assign({},state.settings.tnotes||{});const row=Object.assign({},T[d]||{});if(v)row[i]=v;else delete row[i];T[d]=row;const cut=ymd(addDays(new Date(),-100));Object.keys(T).forEach(x=>{if(x<cut)delete T[x]});state.settings.tnotes=T;saveSettings()}
+function fridayNeed(){let fri=0,steal=0;[5,6,0].forEach(dw=>planLines(dw).forEach(l=>{if(dw===5)fri+=l.n;else if(/偷/.test(l.text))steal+=l.n}));return{fri,steal}}
+function renderDayExtra(){
+  const box=$('dayExtra');box.replaceChildren();
+  const evs=eventsOn(sel);
+  evs.forEach(x=>box.append(h('div',{class:'evcard'},h('b',{text:'🏆 '+x.ev.city+'（比賽）'}),h('div',{class:'hint',text:'台灣時間 '+x.when+(x.ev.span?' · 活動日 '+x.ev.span:'')}))));
+  if(evs.length)return;
+  const lines=planLines(parse(sel).getDay());if(!lines.length)return;
+  const card=h('div',{class:'plancard'},h('b',{text:'📌 今天的交換安排'}));
+  const dw0=parse(sel).getDay();
+  if(dw0===5||dw0===6||dw0===0){const f=fridayNeed();card.append(h('div',{class:'hint',text:'🎯 這個週末要找的「週五有次數的人」共 '+(f.fri+f.steal)+' 個（週五 '+f.fri+'＋偷次數 '+f.steal+'），週六、日各 1 次。'}))}
+  lines.forEach((ln,i)=>{
+    const dn=tickN(sel,i);
+    card.append(h('div',{class:'pl'},h('span',{class:'pt',text:ln.text}),
+      h('span',{class:'pb'},Array.from({length:ln.n},(_,k)=>{
+        const sk=i+'_'+k,sv=noteOf(sel,sk),st=sv===''?/偷/.test(ln.text):sv==='1';
+        return h('span',{class:'pcol'},
+          h('button',{type:'button',class:'tb',role:'checkbox','aria-checked':String(k<dn),'aria-label':ln.text+' 第 '+(k+1)+' 次',onclick:()=>setTick(sel,i,k,ln.n)},k<dn?'✓':''),
+          h('button',{type:'button',class:'sb',role:'checkbox','aria-checked':String(st),'aria-label':'第 '+(k+1)+' 次是偷次數',onclick:()=>{setNote(sel,sk,st?'0':'1');renderDayExtra()}},'偷'))}))));
+  });
+  box.append(card);
+}
+function parseEvents(txt){
+  const out=[];let c=null;const now=new Date();
+  const yearFor=(m,d)=>{let y=now.getFullYear();if(new Date(y,m-1,d)<addDays(now,-60))y++;return y};
+  txt.split(/\r?\n/).forEach(raw=>{
+    const l=raw.trim();if(!l)return;let m;
+    if(!/🕒/.test(l)&&(m=l.match(/^(.+?)\s*[｜|]\s*(\d{1,2})\/(\d{1,2})/))){c={id:uid(),city:m[1].trim(),span:l.split(/[｜|]/)[1].trim()};out.push(c);return}
+    if(c&&(m=l.match(/(\d{1,2})\/(\d{1,2})\s+(\d{1,2}):(\d{2})\s*[～~\-–—]\s*(?:(\d{1,2})\/)?(\d{1,2})\s+(\d{1,2}):(\d{2})/))){
+      const sm=+m[1],sd=+m[2],y=yearFor(sm,sd);let em=m[5]?+m[5]:sm;const ed=+m[6];if(!m[5]&&ed<sd)em++;
+      const ey=em<sm?y+1:y;
+      c.start=y+'-'+pad(sm)+'-'+pad(sd)+'T'+pad(+m[3])+':'+m[4];
+      c.end=ey+'-'+pad(em)+'-'+pad(ed)+'T'+pad(+m[7])+':'+m[8];return}
+    if(c&&(m=l.match(/^(-?\d+(?:\.\d+)?)\s*[,，]\s*(-?\d+(?:\.\d+)?)$/))){c.lat=+m[1];c.lng=+m[2]}
+  });
+  return out.filter(e=>e.start&&e.end);
+}
+function renderEvList(){
+  const box=$('evList');box.replaceChildren();
+  (state.settings.events||[]).forEach(ev=>box.append(h('div',{class:'evrow'},
+    h('span',{text:ev.city+' · '+fmtDT(ev.start)+' → '+fmtDT(ev.end)}),
+    h('button',{type:'button',class:'x','aria-label':'刪除 '+ev.city,onclick:()=>{state.settings.events=state.settings.events.filter(x=>x.id!==ev.id);saveSettings();render(true)}},'✕'))));
+}
+$('evImport').onclick=()=>{
+  const got=parseEvents($('evText').value);
+  if(!got.length){$('evMsg').textContent='看不到可以匯入的行程，請確認有「城市｜日期」和 🕒 那兩行。';return}
+  const cur=(state.settings.events||[]).slice(),key=e=>e.city+'|'+e.start;
+  const have=new Set(cur.map(key));let add=0;
+  got.forEach(e=>{if(!have.has(key(e))){cur.push(e);have.add(key(e));add++}});
+  cur.sort((a,b)=>a.start<b.start?-1:1);
+  state.settings.events=cur;saveSettings();$('evText').value='';
+  $('evMsg').textContent='已匯入 '+got.length+' 個行程（新增 '+add+' 個），已標記在日曆上。';
+  render(true);
+};
+$('evClear').onclick=()=>confirmTwice('ev','再按一次確認：清除全部比賽',()=>{state.settings.events=[];saveSettings();render(true);toast('已清除比賽行程')});
+(function(){let last='';setInterval(()=>{const f=$('friend');if(document.activeElement===f&&f.value!==last){last=f.value;renderFriendSug()}},300)})();
+
+/* ---------- settings ---------- */
+function applyTheme(){
+  const t=state.settings.theme||'night';
+  document.documentElement.dataset.theme=t;
+  try{localStorage.setItem('shiny-theme',t)}catch(e){}
+}
+function renderSettings(){
+  const box=$('themes');box.replaceChildren();
+  THEMES.forEach(t=>box.append(h('button',{class:'sw',type:'button','aria-pressed':String(state.settings.theme===t.k),onclick:()=>{state.settings.theme=t.k;applyTheme();saveSettings();renderSettings()}},
+    (()=>{const cs=h('div',{class:'cs'});t.c.forEach(c=>{const i=h('i');i.style.background=c;cs.append(i)});return cs})(),t.n)));
+  renderEvList();
+}
+const armedR=new Set();
+function confirmTwice(k,msg,fn){
+  if(!armedR.has(k)){armedR.add(k);toast(msg);setTimeout(()=>armedR.delete(k),3000);return}
+  armedR.delete(k);fn();
+}
+$('resetShiny').onclick=()=>confirmTwice('rs','再按一次確認：清掉所有亮晶晶紀錄',()=>{
+  Object.keys(state.shinies).forEach(id=>{delete state.shinies[id];saveShiny(id)});
+  Object.values(state.days).forEach(es=>es.forEach(e=>{delete e.counted;delete e.hundo;delete e.hundoAt;delete e.bcc}));
+  Object.keys(state.days).forEach(saveDay);
+  ui.open.clear();render(true);toast('亮晶晶紀錄已重設');
+});
+$('resetAll').onclick=()=>confirmTwice('ra','再按一次確認：全部清空（含日曆）',()=>{
+  Object.keys(state.shinies).forEach(id=>{delete state.shinies[id];saveShiny(id)});
+  Object.keys(state.days).forEach(d=>{state.days[d]=[];saveDay(d)});
+  ui.open.clear();render(true);toast('已全部重設');
+});
+
+/* ---------- tabs & render ---------- */
+function showTab(w){
+  ['cal','shiny','set'].forEach(k=>{$('view-'+k).hidden=w!==k;$('tab-'+k).setAttribute('aria-selected',String(w===k))});
+  window.scrollTo(0,0);
+}
+$('tab-cal').onclick=()=>showTab('cal');
+$('tab-shiny').onclick=()=>showTab('shiny');
+$('tab-set').onclick=()=>showTab('set');
+let pending=false;
+function render(force){
+  renderToday();renderCal();renderDay();renderLists();renderSettings();
+  const a=document.activeElement;
+  if(!force&&a&&$('shinyList').contains(a)){pending=true}else{pending=false;renderShiny()}
+  calPick.refresh();newPick.refresh();
+}
+document.addEventListener('focusout',()=>{if(pending)setTimeout(()=>{if(pending&&!$('shinyList').contains(document.activeElement)){pending=false;renderShiny()}},50)});
+
+/* ---------- boot ---------- */
+try{const t=localStorage.getItem('shiny-theme');if(t)state.settings.theme=t}catch(e){}
+applyTheme();
+render(true);
+(async function(){
+  const timer=setTimeout(()=>{if(!usingDb){loadLocal();applyTheme();setModeText('local');render(true)}},10000);
+  const local=()=>{clearTimeout(timer);loadLocal();applyTheme();setModeText('local');render(true)};
+  try{
+    if(!window.claude||!window.claude.use){local();return}
+    const [d,u,a]=await Promise.all([claude.use('db'),claude.use('user'),claude.use('assets').catch(()=>null)]);
+    if(!d||!u){local();return}
+    const id=await u.id();
+    clearTimeout(timer);
+    db=d;assets=a||null;base='data/users/'+id+'/lists/';usingDb=true;setModeText('db');
+    d.collection(base+'days').onSnapshot(snap=>{
+      const m={};snap.docs.forEach(s=>{const es=(s.data()||{}).entries;if(es&&es.length)m[s.id]=es.map(e=>Object.assign({},e))});
+      state.days=m;render(false);
+    },()=>toast('讀取行程失敗'));
+    d.collection(base+'shinies').onSnapshot(snap=>{
+      const m={};snap.docs.forEach(s=>{m[s.id]=norm(JSON.parse(JSON.stringify(s.data())))});
+      state.shinies=m;render(false);
+    },()=>toast('讀取亮晶晶紀錄失敗'));
+    d.doc(base+'settings/main').onSnapshot(s=>{
+      if(s.exists)Object.assign(state.settings,s.data());
+      applyTheme();render(false);
+    },()=>{});
+  }catch(e){if(!usingDb)local()}
+})();
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<<script>
+(function(){
+  const LS='shiny-diary-v1',set=document.getElementById('view-set');if(!set)return;
+  const box=document.createElement('div');box.className='box set';
+  box.innerHTML='<h3>💾 備份與還原</h3><button class="btn" type="button" id="bkOut">下載備份檔</button><p class="hint">資料只存在這個瀏覽器裡。清除瀏覽器資料、換手機或換瀏覽器之前，先下載備份。</p><button class="btn" type="button" id="bkIn" style="margin-top:12px">匯入備份檔</button><input type="file" id="bkFile" accept=".json,application/json" hidden><p class="hint">匯入會取代目前這個瀏覽器裡的所有資料。</p>';
+  set.append(box);
+  const toast=t=>{const el=document.getElementById('toast');if(!el)return;el.textContent=t;el.style.opacity=1;setTimeout(()=>el.style.opacity=0,2600)};
+  document.getElementById('bkOut').onclick=()=>{
+    let raw='';try{raw=localStorage.getItem(LS)||''}catch(e){}
+    if(!raw){toast('目前還沒有資料可以備份');return}
+    const a=document.createElement('a'),d=new Date(),p=n=>String(n).padStart(2,'0');
+    a.href=URL.createObjectURL(new Blob([raw],{type:'application/json'}));
+    a.download='亮晶晶備份-'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'.json';
+    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  };
+  document.getElementById('bkIn').onclick=()=>document.getElementById('bkFile').click();
+  document.getElementById('bkFile').onchange=async ev=>{
+    const f=ev.target.files&&ev.target.files[0];if(!f)return;
+    try{const t=await f.text(),o=JSON.parse(t);if(!o||typeof o!=='object'||!o.days&&!o.shinies)throw 0;localStorage.setItem(LS,t);toast('已匯入，重新載入中…');setTimeout(()=>location.reload(),800)}
+    catch(e){toast('這個檔案不是正確的備份檔')}
+  };
+})();
+</script>
+</body>
+</html>
