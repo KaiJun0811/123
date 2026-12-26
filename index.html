@@ -29,7 +29,8 @@ button,input,select{font:inherit;color:inherit;border-radius:0}button{cursor:poi
 .brand{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .brand h1{margin:0;font-size:20px;letter-spacing:1px;text-shadow:2px 2px 0 var(--soft)}
 .brand .ic{color:var(--gold);width:26px;height:26px}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.tab{font-size:15px}
 .tab{display:flex;align-items:center;justify-content:center;gap:6px;border:3px solid var(--line);border-bottom:0;background:var(--soft);color:var(--mute);padding:6px 4px 5px}
 .tab[aria-selected=true]{background:var(--accent);color:var(--on);padding-bottom:8px;margin-bottom:-4px}
 main{max-width:640px;margin:0 auto;padding:16px 12px 90px}
@@ -49,6 +50,7 @@ main{max-width:640px;margin:0 auto;padding:16px 12px 90px}
   <div class="tabs" role="tablist">
     <button class="tab" id="tab-cal" role="tab" aria-selected="true" type="button"><i data-ic="cal"></i>日曆</button>
     <button class="tab" id="tab-shiny" role="tab" aria-selected="false" type="button"><i data-ic="gem"></i>亮晶晶</button>
+    <button class="tab" id="tab-board" role="tab" aria-selected="false" type="button"><i data-ic="cup"></i>排行</button>
     <button class="tab" id="tab-set" role="tab" aria-selected="false" type="button"><i data-ic="cog"></i>設定</button>
   </div>
 </header>
@@ -245,6 +247,10 @@ main{max-width:640px;margin:0 auto;padding:16px 12px 90px}
 .pl .pt{flex:1;min-width:0;font-size:14px;overflow-wrap:anywhere}
 .pl .pb{display:flex;gap:6px;flex:none;flex-wrap:wrap;justify-content:flex-end;max-width:50%}
 .pn{font-size:14px;padding:6px 8px;margin:0 0 6px;border-color:#ff6fa5}
+.bdr{display:flex;gap:10px;align-items:center;border:3px solid var(--line);background:var(--bg);padding:8px;margin:0 0 8px}
+.bdr.me{border-color:var(--gold);background:var(--soft)}
+.bdr .rk{flex:none;width:34px;height:34px;display:grid;place-items:center;border:3px solid var(--line);background:var(--soft)}
+.bdt{display:grid;gap:2px;min-width:0}.bdt small{color:var(--mute);overflow-wrap:anywhere}
 .stag{background:#ff6fa5;color:#2b0a18}
 .rd.st{background:#ff6fa5;color:#2b0a18}
 .eh.stb.on{background:#ff6fa5;color:#2b0a18}
@@ -286,6 +292,19 @@ details summary{cursor:pointer;margin:8px 0}
   <p class="foot">每隻右邊的 − / + 是亮晶晶交換了幾隻（總數），下面的「色背」是其中有色背的幾隻：例如交換 97、色背 67，就是色違 30、色背 67。左邊「色百」按鈕＝交換換到色百，按一下 +1；點開寶可夢可以刪除按錯的色百，或把某隻色百標記成色百背。「團戰打到的色百」選非淨化＝這隻完成、不用再換；選淨化＝還沒有非淨化色百，要繼續換。機率寫成「交換隻數/色百隻數 = 平均幾隻換到 1 隻色百」，例如 862/23 = 37.478；色百背則是「色背數/色百背隻數」。一級神／二級神是玩家社群的通俗分法，不是官方分類。</p>
 </section>
 
+<section id="view-board" hidden>
+  <div class="box" id="bdJoin">
+    <h3>🏆 排行榜</h3>
+    <p class="hint" id="bdNote"></p>
+    <div id="bdForm">
+      <label class="fld"><b>排行榜暱稱</b><input class="inp" id="bdName" maxlength="12" placeholder="最多 12 個字" autocomplete="off"></label>
+      <div class="prow"><button class="btn" type="button" id="bdJoinBtn">加入排行榜</button><button class="btn dang" type="button" id="bdLeave" hidden>退出並刪除我的成績</button></div>
+      <p class="hint">加入後，只會公開你的暱稱、交換隻數、色百隻數、機率，以及一級神／二級神／究極異獸完成幾隻。日曆、朋友名字和備註不會公開。成績會在你記錄變動後自動更新。</p>
+    </div>
+  </div>
+  <div class="vseg" id="bdSort"><button type="button" data-s="p">機率低</button><button type="button" data-s="h">色百多</button><button type="button" data-s="n">交換多</button><button type="button" data-s="g">一級神</button></div>
+  <div id="bdList"></div>
+</section>
 <section id="view-set" hidden>
 <style>
 .set h3{margin:0 0 10px;font-size:17px}
@@ -331,7 +350,7 @@ details summary{cursor:pointer;margin:8px 0}
   </div>
 </section>
 
-<p class="hint" style="text-align:center;margin-top:14px">版本 12/26f · 週五六日安排＋比賽匯入</p>
+<p class="hint" style="text-align:center;margin-top:14px">版本 12/26h · 排行榜</p>
 <p id="mode" style="color:var(--mute);font-size:12px;text-align:center;margin-top:22px"></p>
 </main>
 <div id="toast" role="status"></div>
@@ -353,6 +372,7 @@ const ICONS={
  spark:['...X...','...X...','..XXX..','XXXXXXX','..XXX..','...X...','...X...'],
  cal:['.X.....X.','XXXXXXXXX','X.......X','X.X.X.X.X','X.......X','X.X.X.X.X','X.......X','XXXXXXXXX'],
  gem:['..XXXXX..','.XXggXXX.','XXXXXXXXX','.XXXXXXX.','..XXXXX..','...XXX...','....X....'],
+ cup:['XXXXXXX','X.XXX.X','X.XXX.X','.XXXXX.','..XXX..','...X...','..XXX..'],
  cog:['.X.X.X.','XXXXXXX','.XX.XX.','XXX.XXX','.XX.XX.','XXXXXXX','.X.X.X.']
 };
 const NS='http://www.w3.org/2000/svg';
@@ -829,34 +849,52 @@ function renderTotals(){
   const a={n:0,h:0,b:0,bh:0},seen=new Set();
   Object.values(state.shinies).forEach(x=>{if(!SHARE.has(x.dex)||!seen.has(x.dex)){a.n+=x.count;a.b+=x.bc||0;if(SHARE.has(x.dex))seen.add(x.dex)}a.h+=x.hundoAts.length;a.bh+=bh(x)});
   const FUSION=new Set(['646_black','646_white','800_dusk','800_dawn']);
+  const rv=r=>view(r),done=it=>it.rs.some(r=>tot(rv(r))>0),pur=it=>!done(it)&&it.rs.some(r=>rv(r).raid==='pur');
   const C=[
-    {k:'1',t:'一級神（含團戰淨色百）',rs:[],okf:(v)=>tot(v)>0||v.raid==='pur'},
-    {k:'1f',t:'一級神全形態（非淨化）',rs:[],okf:(v)=>tot(v)>0},
-    {k:'2',t:'二級神（含團戰淨色百）',rs:[],okf:(v)=>tot(v)>0||v.raid==='pur'},
-    {k:'U',t:'究極異獸',rs:[],okf:(v)=>tot(v)>0}];
+    {k:'1',t:'一級神（含團戰淨色百）',rs:[],cp:true},
+    {k:'1f',t:'一級神全形態（非淨化）',rs:[],cp:false},
+    {k:'2',t:'二級神（含團戰淨色百）',rs:[],cp:true},
+    {k:'U',t:'究極異獸',rs:[],cp:false}];
+  const NOPUR=new Set([382,383]),CROWN=new Set(['888_crowned','889_crowned']),FUS={646:[],800:[]};
+  const one=(r,np)=>({name:r.name,rs:[r],np:!!np,go:r});
   allRefs().forEach(r=>{
-    if(r.lv==='1'){C[1].rs.push(r);if(!FUSION.has(r.dex+'_'+(r.form||'')))C[0].rs.push(r)}
-    else if(r.lv==='2')C[2].rs.push(r);else if(r.lv==='U')C[3].rs.push(r);
+    if(r.lv==='1'){
+      C[1].rs.push(one(r));
+      const key=r.dex+'_'+(r.form||'');
+      if(FUSION.has(key)){FUS[r.dex].push(r);return}
+      if(CROWN.has(key))return;
+      C[0].rs.push(one(r,NOPUR.has(r.dex)));
+    }
+    else if(r.lv==='2')C[2].rs.push(one(r));else if(r.lv==='U')C[3].rs.push(one(r));
   });
+  [646,800].forEach(d=>{
+    if(!FUS[d].length)return;
+    const baseIdx=C[0].rs.findIndex(it=>it.rs[0].dex===d&&!(it.rs[0].form||''));
+    const it={name:(d===646?'酋雷姆':'奈克洛茲瑪')+'（任一合體形態）',rs:FUS[d],np:false,go:FUS[d][0]};
+    C[0].rs.splice(baseIdx>=0?baseIdx+1:C[0].rs.length,0,it);
+  });
+  C.forEach(c=>{c.okf=it=>done(it)||(c.cp&&!it.np&&pur(it))});
+  myStats={n:a.n,h:a.h,b:a.b,bh:a.bh,g1:C[0].rs.filter(C[0].okf).length,g1t:C[0].rs.length,g1f:C[1].rs.filter(C[1].okf).length,g1ft:C[1].rs.length,g2:C[2].rs.filter(C[2].okf).length,g2t:C[2].rs.length,gU:C[3].rs.filter(C[3].okf).length,gUt:C[3].rs.length};
+  schedulePush();
   const box=$('totals');box.replaceChildren();
   box.append(h('div',{class:'th',text:'📊 總紀錄'}));
   box.append(h('div',{class:'tr big'},h('span',{text:'換 '+a.n+' 隻 · 色百 '+a.h+' 隻'}),h('span',{text:'機率 '+pct(a.h,a.n)})));
   box.append(h('div',{class:'tr'},h('span',{text:'色違 '+(a.n-a.b)+' · 色背 '+a.b}),h('span',{text:'色百背 '+a.bh+' · 機率 '+pct(a.bh,a.b)})));
   C.forEach(c=>{
-    const done=c.rs.filter(r=>tot(view(r))>0),puOnly=c.rs.filter(r=>tot(view(r))===0&&view(r).raid==='pur');
-    const cnt=c.rs.filter(r=>c.okf(view(r))).length,miss=c.rs.filter(r=>!c.okf(view(r))),total=c.rs.length;
+    const dn=c.rs.filter(done),puOnly=c.rs.filter(pur);
+    const cnt=c.rs.filter(c.okf).length,miss=c.rs.filter(it=>!c.okf(it)),total=c.rs.length;
     const open=ui.miss.has(c.k),bar=h('div',{class:'bar','aria-hidden':'true'});
     const L=Math.min(total,30);
-    for(let i=0;i<L;i++){const p=(i+0.5)/L*total;bar.append(h('i',{class:p<=done.length?'on':(p<=done.length+puOnly.length?'pu':'')}))}
+    for(let i=0;i<L;i++){const p=(i+0.5)/L*total;bar.append(h('i',{class:p<=dn.length?'on':(p<=dn.length+puOnly.length?'pu':'')}))}
     box.append(h('div',{class:'tr'},h('span',{text:c.t}),h('span',{text:cnt+' / '+total+' 隻'})));
     box.append(bar);
-    const remain=c.k==='1f'||c.k==='U'?c.rs.filter(r=>tot(view(r))===0):miss;
+    const remain=c.k==='1f'||c.k==='U'?c.rs.filter(it=>!done(it)):miss;
     if(remain.length){
       box.append(h('button',{class:'mbtn',type:'button','aria-expanded':String(open),onclick:()=>{open?ui.miss.delete(c.k):ui.miss.add(c.k);renderTotals()}},(open?'▼ ':'▶ ')+'還缺 '+remain.length+' 隻'));
-      if(open)box.append(h('div',{class:'mchips'},remain.map(r=>h('button',{class:'mchip'+(view(r).raid==='pur'?' pu':''),type:'button',onclick:()=>goRow(r)},r.name))));
+      if(open)box.append(h('div',{class:'mchips'},remain.map(it=>h('button',{class:'mchip'+(pur(it)?' pu':''),type:'button',onclick:()=>goRow(it.go)},it.name))));
     }else box.append(h('div',{class:'hint',text:'✓ 全部集齊'}));
   });
-  box.append(h('div',{class:'tr note2',text:'粉紅色＝只有團戰淨化色百，還要換非淨化色百。點名字可以直接跳到那一隻。每個形態都要各自有色百，同一隻的各形態共用一個交換數。'}));
+  box.append(h('div',{class:'tr note2',text:'粉紅色＝只有團戰淨化色百，還要換非淨化色百（固拉多、蓋歐卡一定要非淨化才算）。一級神裡，蒼響、藏瑪然特各算 1 隻（本體），酋雷姆、奈克洛茲瑪各算 2 隻（本體＋任一合體形態）；全形態才要劍盾各 2、酋雷姆和奈克洛茲瑪各 3。點名字可以直接跳到那一隻。每個形態都要各自有色百，同一隻的各形態共用一個交換數。'}));
 }
 function renderShiny(){
   const box=$('shinyList');box.replaceChildren();
@@ -1105,14 +1143,71 @@ $('resetAll').onclick=()=>confirmTwice('ra','再按一次確認：全部清空�
   ui.open.clear();render(true);toast('已全部重設');
 });
 
+/* ---------- leaderboard ---------- */
+let myStats=null,myId=null,boardRows=[],boardSort='p',pushT=null,lastPushed='',boardOn=false;
+function schedulePush(){
+  if(!boardOn||!state.settings.boardName||!myStats)return;
+  clearTimeout(pushT);pushT=setTimeout(pushBoard,2500);
+}
+function pushBoard(){
+  if(!db||!myId||!state.settings.boardName||!myStats)return;
+  const doc=Object.assign({name:state.settings.boardName,at:Date.now()},myStats),sig=JSON.stringify(Object.assign({},doc,{at:0}));
+  if(sig===lastPushed)return;
+  Promise.resolve(db.doc('leaderboard/'+myId).set(doc)).then(()=>{lastPushed=sig}).catch(()=>toast('排行榜更新失敗'));
+}
+const ratio=r=>r.h>0?r.n/r.h:Infinity;
+function renderBoard(){
+  const box=$('bdList');box.replaceChildren();
+  $('bdSort').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===boardSort)));
+  if(!boardOn){return}
+  const rows=boardRows.slice();
+  const cmp={p:(a,b)=>ratio(a)-ratio(b)||b.h-a.h,h:(a,b)=>b.h-a.h||ratio(a)-ratio(b),n:(a,b)=>b.n-a.n,g:(a,b)=>(b.g1/(b.g1t||1))-(a.g1/(a.g1t||1))||b.g1f-a.g1f}[boardSort];
+  rows.sort((a,b)=>{const x=cmp(a,b);return Number.isNaN(x)?0:x});
+  if(!rows.length){box.append(h('p',{class:'hint',text:'還沒有人加入，成為第一個吧！'}));return}
+  rows.forEach((r,i)=>{
+    const me=r.id===myId;
+    const line=boardSort==='g'?'一級神 '+r.g1+'/'+r.g1t+' · 全形態 '+r.g1f+'/'+r.g1ft+' · 二級神 '+r.g2+'/'+r.g2t+' · 究極異獸 '+r.gU+'/'+r.gUt
+      :'換 '+r.n+' 隻 · 色百 '+r.h+' 隻 · 機率 '+(r.h>0?r.n+'/'+r.h+' = '+(r.n/r.h).toFixed(3):r.n+'/0 = 還沒出');
+    box.append(h('div',{class:'bdr'+(me?' me':'')},h('b',{class:'rk',text:String(i+1)}),h('div',{class:'bdt'},h('b',{text:r.name+(me?'（你）':'')}),h('small',{text:line}),boardSort==='g'?null:h('small',{text:'一級神 '+r.g1+'/'+r.g1t+' · 二級神 '+r.g2+'/'+r.g2t+' · 究極異獸 '+r.gU+'/'+r.gUt}))));
+  });
+}
+function renderBoardJoin(){
+  const joined=!!state.settings.boardName&&boardRows.some(r=>r.id===myId);
+  $('bdForm').hidden=!boardOn;
+  $('bdNote').textContent=boardOn?(joined?'你已加入排行榜，機率越低（平均換越少隻就出色百）排越前面。':'還沒加入。取一個暱稱就能加入，不想公開隨時可以退出。'):'排行榜要用 Claude 帳號的版本才有；本機版（GitHub 或下載的檔案）每個人的資料各自存在自己的瀏覽器，沒辦法互相比較。';
+  $('bdJoinBtn').textContent=joined?'更新暱稱':'加入排行榜';
+  $('bdLeave').hidden=!joined;
+  if(document.activeElement!==$('bdName'))$('bdName').value=state.settings.boardName||'';
+}
+$('bdSort').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;boardSort=b.dataset.s;renderBoard()});
+$('bdJoinBtn').onclick=()=>{
+  const n=$('bdName').value.trim().slice(0,12);
+  if(!n){toast('請先填暱稱');return}
+  state.settings.boardName=n;saveSettings();lastPushed='';
+  if(!myStats)renderTotals();
+  pushBoard();toast('已加入排行榜');renderBoardJoin();
+};
+$('bdLeave').onclick=()=>confirmTwice('bd','再按一次確認：退出並刪除成績',()=>{
+  if(db&&myId)Promise.resolve(db.doc('leaderboard/'+myId).delete()).catch(()=>{});
+  delete state.settings.boardName;saveSettings();lastPushed='';toast('已退出排行榜');
+});
+function startBoard(d,id){
+  myId=id;boardOn=true;renderBoardJoin();renderBoard();
+  d.collection('leaderboard').onSnapshot(snap=>{
+    boardRows=snap.docs.map(x=>{const v=x.data()||{};return{id:x.id,name:String(v.name||'無名').slice(0,12),n:+v.n||0,h:+v.h||0,b:+v.b||0,bh:+v.bh||0,g1:+v.g1||0,g1t:+v.g1t||0,g1f:+v.g1f||0,g1ft:+v.g1ft||0,g2:+v.g2||0,g2t:+v.g2t||0,gU:+v.gU||0,gUt:+v.gUt||0}});
+    renderBoard();renderBoardJoin();
+  },()=>toast('讀取排行榜失敗'));
+}
+
 /* ---------- tabs & render ---------- */
 function showTab(w){
-  ['cal','shiny','set'].forEach(k=>{$('view-'+k).hidden=w!==k;$('tab-'+k).setAttribute('aria-selected',String(w===k))});
+  ['cal','shiny','board','set'].forEach(k=>{$('view-'+k).hidden=w!==k;$('tab-'+k).setAttribute('aria-selected',String(w===k))});
   window.scrollTo(0,0);
 }
 $('tab-cal').onclick=()=>showTab('cal');
 $('tab-shiny').onclick=()=>showTab('shiny');
 $('tab-set').onclick=()=>showTab('set');
+$('tab-board').onclick=()=>showTab('board');
 let pending=false;
 function render(force){
   renderToday();renderCal();renderDay();renderLists();renderSettings();
@@ -1135,7 +1230,7 @@ render(true);
     if(!d||!u){local();return}
     const id=await u.id();
     clearTimeout(timer);
-    db=d;assets=a||null;base='data/users/'+id+'/lists/';usingDb=true;setModeText('db');
+    db=d;assets=a||null;base='data/users/'+id+'/lists/';usingDb=true;setModeText('db');startBoard(d,id);
     d.collection(base+'days').onSnapshot(snap=>{
       const m={};snap.docs.forEach(s=>{const es=(s.data()||{}).entries;if(es&&es.length)m[s.id]=es.map(e=>Object.assign({},e))});
       state.days=m;render(false);
