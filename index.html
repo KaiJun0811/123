@@ -262,6 +262,11 @@ main{max-width:640px;margin:0 auto;padding:16px 12px 90px}
 .ptag.over{background:#ff4d4d;color:#fff}
 .sc>.pty{padding:2px 4px 0}
 .ftag{background:#7ab8ff;color:#06203a}
+.stt{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.ttl{border:3px solid var(--line);padding:4px 10px;font-size:16px;font-weight:700}
+.ttl.good{background:var(--gold);color:#2b1a00}
+.ttl.bad{background:#ff6fa5;color:#2b0a18}
+.ttl-s{color:var(--gold)!important}
 .stk{display:grid;grid-template-columns:1fr 1fr;border:3px solid var(--line);margin:8px 0}
 .stk>div{padding:8px 10px;display:grid;gap:2px}.stk>div+div{border-left:3px solid var(--line)}
 .stk small{color:var(--mute)}.stk b{font-size:28px;color:var(--gold)}
@@ -329,6 +334,8 @@ details summary{cursor:pointer;margin:8px 0}
     <h3>📊 機率分析</h3>
     <label class="fld"><b>看哪一個</b><select class="inp" id="dxScope" aria-label="機率分析的範圍"></select></label>
     <div class="stk"><div><small>亮換總次數</small><b id="stN">0</b></div><div><small>出百總隻數</small><b id="stH">0</b></div></div>
+    <div class="stk"><div><small>平均幾隻出 1 隻色百</small><b id="stAvg">—</b></div><div><small>保底數量（12/12/12）</small><b id="stF">0</b></div></div>
+    <div id="stTitle" class="stt" aria-live="polite"></div>
     <p class="hint" id="stSub"></p>
     <p class="hint" id="stLast"></p>
     <p class="hint" id="stLuck"></p>
@@ -390,7 +397,7 @@ details summary{cursor:pointer;margin:8px 0}
   </div>
 </section>
 
-<p class="hint" style="text-align:center;margin-top:14px">版本 12/28f · 保底改版</p>
+<p class="hint" style="text-align:center;margin-top:14px">版本 12/28g · 稱號</p>
 <p id="mode" style="color:var(--mute);font-size:12px;text-align:center;margin-top:22px"></p>
 </main>
 <div id="toast" role="status"></div>
@@ -1217,6 +1224,12 @@ $('resetAll').onclick=()=>confirmTwice('ra','再按一次確認：全部清空�
 const stx={scope:'all'};
 const refN=()=>64;
 function tradeOf(r){const v=view(r);return {n:v.count||0,f:SHARE.has(r.dex)?grpStat(r).f:(v.fl||0),h:SHARE.has(r.dex)?grpStat(r).h:v.hundoAts.length,bc:v.bc||0,bh:SHARE.has(r.dex)?grpStat(r).bh:bh(v)}}
+function titlesOf(n,hh,f){
+  const out=[];if(n<=0)return out;
+  if(hh>0)out.push(n/hh<50?{c:'good',t:'🐕 賽狗！'}:{c:'bad',t:'🐶 雖狗，再練練吧'});
+  if(f>hh)out.push({c:'bad',t:'你真的超雖的哈哈哈 🤣'});
+  return out;
+}
 function pooled(refs){
   const seen=new Set();let n=0,h=0,b=0,bhh=0,f=0;
   refs.forEach(r=>{
@@ -1253,6 +1266,8 @@ function renderDexStats(){
   const mine=scopeRefs(refs),single=stx.scope.startsWith('r:');
   const a=pooled(mine),p=1/refN();
   $('stN').textContent=a.n;$('stH').textContent=a.h;
+  $('stAvg').textContent=a.h>0?(a.n/a.h).toFixed(1):'—';$('stF').textContent=a.f;
+  const tt=$('stTitle');tt.replaceChildren();titlesOf(a.n,a.h,a.f).forEach(t=>tt.append(h('span',{class:'ttl '+t.c,text:t.t})));
   $('stSub').textContent='色違 '+(a.n-a.b)+' 隻 · 色背 '+a.b+' 隻 · 色百背 '+a.bh+' 隻　·　機率 '+pct(a.h,a.n);
   if(single&&mine[0]){
     const v=view(mine[0]),hs=v.hundoAts.slice().sort((x,y)=>x-y),last=hs.length?hs[hs.length-1]:0;
@@ -1269,7 +1284,7 @@ function renderDexStats(){
   rows.forEach(x=>{x.q=x.t.h===0?Math.pow(1-p,x.t.n)+1:geAtLeast(x.t.n,x.t.h,p)});
   rows.sort((m,n2)=>(Number.isNaN(m.q)?9:m.q)-(Number.isNaN(n2.q)?9:n2.q));
   if(!rows.length)rk.append(h('p',{class:'hint',text:'還沒有交換紀錄。'}));
-  rows.forEach((x,i)=>rk.append(h('div',{class:'rkr'},h('b',{class:'rkn',text:String(i+1)}),h('div',{class:'bdt'},h('b',{text:(SHARE.has(x.r.dex)?DEX[x.r.dex-1][0]:x.r.name)}),h('small',{text:'換 '+x.t.n+' 隻 · 色百 '+x.t.h+' 隻 · '+pct(x.t.h,x.t.n)+(x.t.h>0?' · 運氣 '+pc(x.q):'')})))));
+  rows.forEach((x,i)=>rk.append(h('div',{class:'rkr'},h('b',{class:'rkn',text:String(i+1)}),h('div',{class:'bdt'},h('b',{text:(SHARE.has(x.r.dex)?DEX[x.r.dex-1][0]:x.r.name)}),h('small',{text:'換 '+x.t.n+' 隻 · 色百 '+x.t.h+' 隻 · 保底 '+x.t.f+' 隻 · '+pct(x.t.h,x.t.n)+(x.t.h>0?' · 運氣 '+pc(x.q):'')}),h('small',{class:'ttl-s',text:titlesOf(x.t.n,x.t.h,x.t.f).map(t=>t.t).join('　')})))));
 }
 $('dxScope').addEventListener('change',e=>{stx.scope=e.target.value;renderDexStats()});
 
