@@ -6,7 +6,6 @@
 <meta name="theme-color" content="#1b1633">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>亮晶晶交換日記</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <style>
@@ -365,7 +364,17 @@ details summary{cursor:pointer;margin:8px 0}
 .chkrow{display:flex;gap:10px;align-items:center;margin-bottom:12px}
 .chkrow input{width:22px;height:22px;accent-color:var(--accent)}
 .hint{font-size:12px;color:var(--mute);line-height:1.6;margin:0}
+#cloudCard[hidden]{display:none}
+.ovl{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;z-index:80;padding:20px}
+.ovl .dlg{background:var(--card);color:var(--ink);border:3px solid var(--line);padding:16px;max-width:360px;width:100%;box-shadow:0 6px 0 var(--line)}
+.ovl .dlg h4{margin:0 0 8px;font-size:16px}
+.ovl .dlg p{font-size:14px;line-height:1.6;margin:0 0 6px}
+.ovl .dlg .btn{display:block;width:100%;margin-top:10px}
 </style>
+  <div class="box set" id="cloudCard" hidden>
+    <h3>☁️ 雲端同步（Google 登入）</h3>
+    <div id="cloudBody"></div>
+  </div>
   <div class="box set">
     <h3>🎨 主題</h3>
     <div class="sws" id="themes"></div>
@@ -402,6 +411,14 @@ details summary{cursor:pointer;margin:8px 0}
 </main>
 <div id="toast" role="status"></div>
 
+<script>window.FIREBASE_CONFIG={
+  apiKey:"AIzaSyD9tjXcNIec3WAOk06oB5UMwIuXg69g3Cw",
+  authDomain:"shiny-diary.firebaseapp.com",
+  projectId:"shiny-diary",
+  storageBucket:"shiny-diary.firebasestorage.app",
+  messagingSenderId:"251162729737",
+  appId:"1:251162729737:web:6cd23bafdc9834ec6047d8"
+};</script>
 <script>window.DEX=[["妙蛙種子","Bulbasaur"],["妙蛙草","Ivysaur"],["妙蛙花","Venusaur"],["小火龍","Charmander"],["火恐龍","Charmeleon"],["噴火龍","Charizard"],["傑尼龜","Squirtle"],["卡咪龜","Wartortle"],["水箭龜","Blastoise"],["綠毛蟲","Caterpie"],["鐵甲蛹","Metapod"],["巴大蝶","Butterfree"],["獨角蟲","Weedle"],["鐵殼蛹","Kakuna"],["大針蜂","Beedrill"],["波波","Pidgey"],["比比鳥","Pidgeotto"],["大比鳥","Pidgeot"],["小拉達","Rattata"],["拉達","Raticate"],["烈雀","Spearow"],["大嘴雀","Fearow"],["阿柏蛇","Ekans"],["阿柏怪","Arbok"],["皮卡丘","Pikachu"],["雷丘","Raichu"],["穿山鼠","Sandshrew"],["穿山王","Sandslash"],["尼多蘭","Nidoran♀"],["尼多娜","Nidorina"],["尼多后","Nidoqueen"],["尼多朗","Nidoran♂"],["尼多力諾","Nidorino"],["尼多王","Nidoking"],["皮皮","Clefairy"],["皮可西","Clefable"],["六尾","Vulpix"],["九尾","Ninetales"],["胖丁","Jigglypuff"],["胖可丁","Wigglytuff"],["超音蝠","Zubat"],["大嘴蝠","Golbat"],["走路草","Oddish"],["臭臭花","Gloom"],["霸王花","Vileplume"],["派拉斯","Paras"],["派拉斯特","Parasect"],["毛球","Venonat"],["摩魯蛾","Venomoth"],["地鼠","Diglett"],["三地鼠","Dugtrio"],["喵喵","Meowth"],["貓老大","Persian"],["可達鴨","Psyduck"],["哥達鴨","Golduck"],["猴怪","Mankey"],["火爆猴","Primeape"],["卡蒂狗","Growlithe"],["風速狗","Arcanine"],["蚊香蝌蚪","Poliwag"],["蚊香君","Poliwhirl"],["蚊香泳士","Poliwrath"],["凱西","Abra"],["勇基拉","Kadabra"],["胡地","Alakazam"],["腕力","Machop"],["豪力","Machoke"],["怪力","Machamp"],["喇叭芽","Bellsprout"],["口呆花","Weepinbell"],["大食花","Victreebel"],["瑪瑙水母","Tentacool"],["毒刺水母","Tentacruel"],["小拳石","Geodude"],["隆隆石","Graveler"],["隆隆岩","Golem"],["小火馬","Ponyta"],["烈焰馬","Rapidash"],["呆呆獸","Slowpoke"],["呆殼獸","Slowbro"],["小磁怪","Magnemite"],["三合一磁怪","Magneton"],["大蔥鴨","Farfetch’d"],["嘟嘟","Doduo"],["嘟嘟利","Dodrio"],["小海獅","Seel"],["白海獅","Dewgong"],["臭泥","Grimer"],["臭臭泥","Muk"],["大舌貝","Shellder"],["刺甲貝","Cloyster"],["鬼斯","Gastly"],["鬼斯通","Haunter"],["耿鬼","Gengar"],["大岩蛇","Onix"],["催眠貘","Drowzee"],["引夢貘人","Hypno"],["大鉗蟹","Krabby"],["巨鉗蟹","Kingler"],["霹靂電球","Voltorb"],["頑皮雷彈","Electrode"],["蛋蛋","Exeggcute"],["椰蛋樹","Exeggutor"],["卡拉卡拉","Cubone"],["嘎啦嘎啦","Marowak"],["飛腿郎","Hitmonlee"],["快拳郎","Hitmonchan"],["大舌頭","Lickitung"],["瓦斯彈","Koffing"],["雙彈瓦斯","Weezing"],["獨角犀牛","Rhyhorn"],["鑽角犀獸","Rhydon"],["吉利蛋","Chansey"],["蔓藤怪","Tangela"],["袋獸","Kangaskhan"],["墨海馬","Horsea"],["海刺龍","Seadra"],["角金魚","Goldeen"],["金魚王","Seaking"],["海星星","Staryu"],["寶石海星","Starmie"],["魔牆人偶","Mr. Mime"],["飛天螳螂","Scyther"],["迷唇姐","Jynx"],["電擊獸","Electabuzz"],["鴨嘴火獸","Magmar"],["凱羅斯","Pinsir"],["肯泰羅","Tauros"],["鯉魚王","Magikarp"],["暴鯉龍","Gyarados"],["拉普拉斯","Lapras"],["百變怪","Ditto"],["伊布","Eevee"],["水伊布","Vaporeon"],["雷伊布","Jolteon"],["火伊布","Flareon"],["多邊獸","Porygon"],["菊石獸","Omanyte"],["多刺菊石獸","Omastar"],["化石盔","Kabuto"],["鐮刀盔","Kabutops"],["化石翼龍","Aerodactyl"],["卡比獸","Snorlax"],["急凍鳥","Articuno"],["閃電鳥","Zapdos"],["火焰鳥","Moltres"],["迷你龍","Dratini"],["哈克龍","Dragonair"],["快龍","Dragonite"],["超夢","Mewtwo"],["夢幻","Mew"],["菊草葉","Chikorita"],["月桂葉","Bayleef"],["大竺葵","Meganium"],["火球鼠","Cyndaquil"],["火岩鼠","Quilava"],["火爆獸","Typhlosion"],["小鋸鱷","Totodile"],["藍鱷","Croconaw"],["大力鱷","Feraligatr"],["尾立","Sentret"],["大尾立","Furret"],["咕咕","Hoothoot"],["貓頭夜鷹","Noctowl"],["芭瓢蟲","Ledyba"],["安瓢蟲","Ledian"],["圓絲蛛","Spinarak"],["阿利多斯","Ariados"],["叉字蝠","Crobat"],["燈籠魚","Chinchou"],["電燈怪","Lanturn"],["皮丘","Pichu"],["皮寶寶","Cleffa"],["寶寶丁","Igglybuff"],["波克比","Togepi"],["波克基古","Togetic"],["天然雀","Natu"],["天然鳥","Xatu"],["咩利羊","Mareep"],["茸茸羊","Flaaffy"],["電龍","Ampharos"],["美麗花","Bellossom"],["瑪力露","Marill"],["瑪力露麗","Azumarill"],["樹才怪","Sudowoodo"],["蚊香蛙皇","Politoed"],["毽子草","Hoppip"],["毽子花","Skiploom"],["毽子棉","Jumpluff"],["長尾怪手","Aipom"],["向日種子","Sunkern"],["向日花怪","Sunflora"],["蜻蜻蜓","Yanma"],["烏波","Wooper"],["沼王","Quagsire"],["太陽伊布","Espeon"],["月亮伊布","Umbreon"],["黑暗鴉","Murkrow"],["呆呆王","Slowking"],["夢妖","Misdreavus"],["未知圖騰","Unown"],["果然翁","Wobbuffet"],["麒麟奇","Girafarig"],["榛果球","Pineco"],["佛烈托斯","Forretress"],["土龍弟弟","Dunsparce"],["天蠍","Gligar"],["大鋼蛇","Steelix"],["布魯","Snubbull"],["布魯皇","Granbull"],["千針魚","Qwilfish"],["巨鉗螳螂","Scizor"],["壺壺","Shuckle"],["赫拉克羅斯","Heracross"],["狃拉","Sneasel"],["熊寶寶","Teddiursa"],["圈圈熊","Ursaring"],["熔岩蟲","Slugma"],["熔岩蝸牛","Magcargo"],["小山豬","Swinub"],["長毛豬","Piloswine"],["太陽珊瑚","Corsola"],["鐵炮魚","Remoraid"],["章魚桶","Octillery"],["信使鳥","Delibird"],["巨翅飛魚","Mantine"],["盔甲鳥","Skarmory"],["戴魯比","Houndour"],["黑魯加","Houndoom"],["刺龍王","Kingdra"],["小小象","Phanpy"],["頓甲","Donphan"],["多邊獸Ⅱ","Porygon2"],["驚角鹿","Stantler"],["圖圖犬","Smeargle"],["無畏小子","Tyrogue"],["戰舞郎","Hitmontop"],["迷唇娃","Smoochum"],["電擊怪","Elekid"],["鴨嘴寶寶","Magby"],["大奶罐","Miltank"],["幸福蛋","Blissey"],["雷公","Raikou"],["炎帝","Entei"],["水君","Suicune"],["幼基拉斯","Larvitar"],["沙基拉斯","Pupitar"],["班基拉斯","Tyranitar"],["洛奇亞","Lugia"],["鳳王","Ho-Oh"],["時拉比","Celebi"],["木守宮","Treecko"],["森林蜥蜴","Grovyle"],["蜥蜴王","Sceptile"],["火稚雞","Torchic"],["力壯雞","Combusken"],["火焰雞","Blaziken"],["水躍魚","Mudkip"],["沼躍魚","Marshtomp"],["巨沼怪","Swampert"],["土狼犬","Poochyena"],["大狼犬","Mightyena"],["蛇紋熊","Zigzagoon"],["直衝熊","Linoone"],["刺尾蟲","Wurmple"],["甲殼繭","Silcoon"],["狩獵鳳蝶","Beautifly"],["盾甲繭","Cascoon"],["毒粉蛾","Dustox"],["蓮葉童子","Lotad"],["蓮帽小童","Lombre"],["樂天河童","Ludicolo"],["橡實果","Seedot"],["長鼻葉","Nuzleaf"],["狡猾天狗","Shiftry"],["傲骨燕","Taillow"],["大王燕","Swellow"],["長翅鷗","Wingull"],["大嘴鷗","Pelipper"],["拉魯拉絲","Ralts"],["奇魯莉安","Kirlia"],["沙奈朵","Gardevoir"],["溜溜糖球","Surskit"],["雨翅蛾","Masquerain"],["蘑蘑菇","Shroomish"],["斗笠菇","Breloom"],["懶人獺","Slakoth"],["過動猿","Vigoroth"],["請假王","Slaking"],["土居忍士","Nincada"],["鐵面忍者","Ninjask"],["脫殼忍者","Shedinja"],["咕妞妞","Whismur"],["吼爆彈","Loudred"],["爆音怪","Exploud"],["幕下力士","Makuhita"],["鐵掌力士","Hariyama"],["露力麗","Azurill"],["朝北鼻","Nosepass"],["向尾喵","Skitty"],["優雅貓","Delcatty"],["勾魂眼","Sableye"],["大嘴娃","Mawile"],["可可多拉","Aron"],["可多拉","Lairon"],["波士可多拉","Aggron"],["瑪沙那","Meditite"],["恰雷姆","Medicham"],["落雷獸","Electrike"],["雷電獸","Manectric"],["正電拍拍","Plusle"],["負電拍拍","Minun"],["電螢蟲","Volbeat"],["甜甜螢","Illumise"],["毒薔薇","Roselia"],["溶食獸","Gulpin"],["吞食獸","Swalot"],["利牙魚","Carvanha"],["巨牙鯊","Sharpedo"],["吼吼鯨","Wailmer"],["吼鯨王","Wailord"],["呆火駝","Numel"],["噴火駝","Camerupt"],["煤炭龜","Torkoal"],["跳跳豬","Spoink"],["噗噗豬","Grumpig"],["晃晃斑","Spinda"],["大顎蟻","Trapinch"],["超音波幼蟲","Vibrava"],["沙漠蜻蜓","Flygon"],["刺球仙人掌","Cacnea"],["夢歌仙人掌","Cacturne"],["青綿鳥","Swablu"],["七夕青鳥","Altaria"],["貓鼬斬","Zangoose"],["飯匙蛇","Seviper"],["月石","Lunatone"],["太陽岩","Solrock"],["泥泥鰍","Barboach"],["鯰魚王","Whiscash"],["龍蝦小兵","Corphish"],["鐵螯龍蝦","Crawdaunt"],["天秤偶","Baltoy"],["念力土偶","Claydol"],["觸手百合","Lileep"],["搖籃百合","Cradily"],["太古羽蟲","Anorith"],["太古盔甲","Armaldo"],["醜醜魚","Feebas"],["美納斯","Milotic"],["飄浮泡泡","Castform"],["變隱龍","Kecleon"],["怨影娃娃","Shuppet"],["詛咒娃娃","Banette"],["夜巡靈","Duskull"],["彷徨夜靈","Dusclops"],["熱帶龍","Tropius"],["風鈴鈴","Chimecho"],["阿勃梭魯","Absol"],["小果然","Wynaut"],["雪童子","Snorunt"],["冰鬼護","Glalie"],["海豹球","Spheal"],["海魔獅","Sealeo"],["帝牙海獅","Walrein"],["珍珠貝","Clamperl"],["獵斑魚","Huntail"],["櫻花魚","Gorebyss"],["古空棘魚","Relicanth"],["愛心魚","Luvdisc"],["寶貝龍","Bagon"],["甲殼龍","Shelgon"],["暴飛龍","Salamence"],["鐵啞鈴","Beldum"],["金屬怪","Metang"],["巨金怪","Metagross"],["雷吉洛克","Regirock"],["雷吉艾斯","Regice"],["雷吉斯奇魯","Registeel"],["拉帝亞斯","Latias"],["拉帝歐斯","Latios"],["蓋歐卡","Kyogre"],["固拉多","Groudon"],["烈空坐","Rayquaza"],["基拉祈","Jirachi"],["代歐奇希斯","Deoxys"],["草苗龜","Turtwig"],["樹林龜","Grotle"],["土台龜","Torterra"],["小火焰猴","Chimchar"],["猛火猴","Monferno"],["烈焰猴","Infernape"],["波加曼","Piplup"],["波皇子","Prinplup"],["帝王拿波","Empoleon"],["姆克兒","Starly"],["姆克鳥","Staravia"],["姆克鷹","Staraptor"],["大牙狸","Bidoof"],["大尾狸","Bibarel"],["圓法師","Kricketot"],["音箱蟀","Kricketune"],["小貓怪","Shinx"],["勒克貓","Luxio"],["倫琴貓","Luxray"],["含羞苞","Budew"],["羅絲雷朵","Roserade"],["頭蓋龍","Cranidos"],["戰槌龍","Rampardos"],["盾甲龍","Shieldon"],["護城龍","Bastiodon"],["結草兒","Burmy"],["結草貴婦","Wormadam"],["紳士蛾","Mothim"],["三蜜蜂","Combee"],["蜂女王","Vespiquen"],["帕奇利茲","Pachirisu"],["泳圈鼬","Buizel"],["浮潛鼬","Floatzel"],["櫻花寶","Cherubi"],["櫻花兒","Cherrim"],["無殼海兔","Shellos"],["海兔獸","Gastrodon"],["雙尾怪手","Ambipom"],["飄飄球","Drifloon"],["隨風球","Drifblim"],["捲捲耳","Buneary"],["長耳兔","Lopunny"],["夢妖魔","Mismagius"],["烏鴉頭頭","Honchkrow"],["魅力喵","Glameow"],["東施喵","Purugly"],["鈴鐺響","Chingling"],["臭鼬噗","Stunky"],["坦克臭鼬","Skuntank"],["銅鏡怪","Bronzor"],["青銅鐘","Bronzong"],["盆才怪","Bonsly"],["魔尼尼","Mime Jr."],["小福蛋","Happiny"],["聒噪鳥","Chatot"],["花岩怪","Spiritomb"],["圓陸鯊","Gible"],["尖牙陸鯊","Gabite"],["烈咬陸鯊","Garchomp"],["小卡比獸","Munchlax"],["利歐路","Riolu"],["路卡利歐","Lucario"],["沙河馬","Hippopotas"],["河馬獸","Hippowdon"],["鉗尾蠍","Skorupi"],["龍王蠍","Drapion"],["不良蛙","Croagunk"],["毒骷蛙","Toxicroak"],["尖牙籠","Carnivine"],["螢光魚","Finneon"],["霓虹魚","Lumineon"],["小球飛魚","Mantyke"],["雪笠怪","Snover"],["暴雪王","Abomasnow"],["瑪狃拉","Weavile"],["自爆磁怪","Magnezone"],["大舌舔","Lickilicky"],["超甲狂犀","Rhyperior"],["巨蔓藤","Tangrowth"],["電擊魔獸","Electivire"],["鴨嘴炎獸","Magmortar"],["波克基斯","Togekiss"],["遠古巨蜓","Yanmega"],["葉伊布","Leafeon"],["冰伊布","Glaceon"],["天蠍王","Gliscor"],["象牙豬","Mamoswine"],["多邊獸Ｚ","Porygon-Z"],["艾路雷朵","Gallade"],["大朝北鼻","Probopass"],["黑夜魔靈","Dusknoir"],["雪妖女","Froslass"],["洛托姆","Rotom"],["由克希","Uxie"],["艾姆利多","Mesprit"],["亞克諾姆","Azelf"],["帝牙盧卡","Dialga"],["帕路奇亞","Palkia"],["席多藍恩","Heatran"],["雷吉奇卡斯","Regigigas"],["騎拉帝納","Giratina"],["克雷色利亞","Cresselia"],["霏歐納","Phione"],["瑪納霏","Manaphy"],["達克萊伊","Darkrai"],["謝米","Shaymin"],["阿爾宙斯","Arceus"],["比克提尼","Victini"],["藤藤蛇","Snivy"],["青藤蛇","Servine"],["君主蛇","Serperior"],["暖暖豬","Tepig"],["炒炒豬","Pignite"],["炎武王","Emboar"],["水水獺","Oshawott"],["雙刃丸","Dewott"],["大劍鬼","Samurott"],["探探鼠","Patrat"],["步哨鼠","Watchog"],["小約克","Lillipup"],["哈約克","Herdier"],["長毛狗","Stoutland"],["扒手貓","Purrloin"],["酷豹","Liepard"],["花椰猴","Pansage"],["花椰猿","Simisage"],["爆香猴","Pansear"],["爆香猿","Simisear"],["冷水猴","Panpour"],["冷水猿","Simipour"],["食夢夢","Munna"],["夢夢蝕","Musharna"],["豆豆鴿","Pidove"],["咕咕鴿","Tranquill"],["高傲雉雞","Unfezant"],["斑斑馬","Blitzle"],["雷電斑馬","Zebstrika"],["石丸子","Roggenrola"],["地幔岩","Boldore"],["龐岩怪","Gigalith"],["滾滾蝙蝠","Woobat"],["心蝙蝠","Swoobat"],["螺釘地鼠","Drilbur"],["龍頭地鼠","Excadrill"],["差不多娃娃","Audino"],["搬運小匠","Timburr"],["鐵骨土人","Gurdurr"],["修建老匠","Conkeldurr"],["圓蝌蚪","Tympole"],["藍蟾蜍","Palpitoad"],["蟾蜍王","Seismitoad"],["投摔鬼","Throh"],["打擊鬼","Sawk"],["蟲寶包","Sewaddle"],["寶包繭","Swadloon"],["保母蟲","Leavanny"],["百足蜈蚣","Venipede"],["車輪毬","Whirlipede"],["蜈蚣王","Scolipede"],["木棉球","Cottonee"],["風妖精","Whimsicott"],["百合根娃娃","Petilil"],["裙兒小姐","Lilligant"],["野蠻鱸魚","Basculin"],["黑眼鱷","Sandile"],["混混鱷","Krokorok"],["流氓鱷","Krookodile"],["火紅不倒翁","Darumaka"],["達摩狒狒","Darmanitan"],["沙鈴仙人掌","Maractus"],["石居蟹","Dwebble"],["岩殿居蟹","Crustle"],["滑滑小子","Scraggy"],["頭巾混混","Scrafty"],["象徵鳥","Sigilyph"],["哭哭面具","Yamask"],["死神棺","Cofagrigus"],["原蓋海龜","Tirtouga"],["肋骨海龜","Carracosta"],["始祖小鳥","Archen"],["始祖大鳥","Archeops"],["破破袋","Trubbish"],["灰塵山","Garbodor"],["索羅亞","Zorua"],["索羅亞克","Zoroark"],["泡沫栗鼠","Minccino"],["奇諾栗鼠","Cinccino"],["哥德寶寶","Gothita"],["哥德小童","Gothorita"],["哥德小姐","Gothitelle"],["單卵細胞球","Solosis"],["雙卵細胞球","Duosion"],["人造細胞卵","Reuniclus"],["鴨寶寶","Ducklett"],["舞天鵝","Swanna"],["迷你冰","Vanillite"],["多多冰","Vanillish"],["雙倍多多冰","Vanilluxe"],["四季鹿","Deerling"],["萌芽鹿","Sawsbuck"],["電飛鼠","Emolga"],["蓋蓋蟲","Karrablast"],["騎士蝸牛","Escavalier"],["哎呀球菇","Foongus"],["敗露球菇","Amoonguss"],["輕飄飄","Frillish"],["胖嘟嘟","Jellicent"],["保母曼波","Alomomola"],["電電蟲","Joltik"],["電蜘蛛","Galvantula"],["種子鐵球","Ferroseed"],["堅果啞鈴","Ferrothorn"],["齒輪兒","Klink"],["齒輪組","Klang"],["齒輪怪","Klinklang"],["麻麻小魚","Tynamo"],["麻麻鰻","Eelektrik"],["麻麻鰻魚王","Eelektross"],["小灰怪","Elgyem"],["大宇怪","Beheeyem"],["燭光靈","Litwick"],["燈火幽靈","Lampent"],["水晶燈火靈","Chandelure"],["牙牙","Axew"],["斧牙龍","Fraxure"],["雙斧戰龍","Haxorus"],["噴嚏熊","Cubchoo"],["凍原熊","Beartic"],["幾何雪花","Cryogonal"],["小嘴蝸","Shelmet"],["敏捷蟲","Accelgor"],["泥巴魚","Stunfisk"],["功夫鼬","Mienfoo"],["師父鼬","Mienshao"],["赤面龍","Druddigon"],["泥偶小人","Golett"],["泥偶巨人","Golurk"],["駒刀小兵","Pawniard"],["劈斬司令","Bisharp"],["爆炸頭水牛","Bouffalant"],["毛頭小鷹","Rufflet"],["勇士雄鷹","Braviary"],["禿鷹丫頭","Vullaby"],["禿鷹娜","Mandibuzz"],["熔蟻獸","Heatmor"],["鐵蟻","Durant"],["單首龍","Deino"],["雙首暴龍","Zweilous"],["三首惡龍","Hydreigon"],["燃燒蟲","Larvesta"],["火神蛾","Volcarona"],["勾帕路翁","Cobalion"],["代拉基翁","Terrakion"],["畢力吉翁","Virizion"],["龍捲雲","Tornadus"],["雷電雲","Thundurus"],["萊希拉姆","Reshiram"],["捷克羅姆","Zekrom"],["土地雲","Landorus"],["酋雷姆","Kyurem"],["凱路迪歐","Keldeo"],["美洛耶塔","Meloetta"],["蓋諾賽克特","Genesect"],["哈力栗","Chespin"],["胖胖哈力","Quilladin"],["布里卡隆","Chesnaught"],["火狐狸","Fennekin"],["長尾火狐","Braixen"],["妖火紅狐","Delphox"],["呱呱泡蛙","Froakie"],["呱頭蛙","Frogadier"],["甲賀忍蛙","Greninja"],["掘掘兔","Bunnelby"],["掘地兔","Diggersby"],["小箭雀","Fletchling"],["火箭雀","Fletchinder"],["烈箭鷹","Talonflame"],["粉蝶蟲","Scatterbug"],["粉蝶蛹","Spewpa"],["彩粉蝶","Vivillon"],["小獅獅","Litleo"],["火炎獅","Pyroar"],["花蓓蓓","Flabébé"],["花葉蒂","Floette"],["花潔夫人","Florges"],["坐騎小羊","Skiddo"],["坐騎山羊","Gogoat"],["頑皮熊貓","Pancham"],["流氓熊貓","Pangoro"],["多麗米亞","Furfrou"],["妙喵","Espurr"],["超能妙喵","Meowstic"],["獨劍鞘","Honedge"],["雙劍鞘","Doublade"],["堅盾劍怪","Aegislash"],["粉香香","Spritzee"],["芳香精","Aromatisse"],["綿綿泡芙","Swirlix"],["胖甜妮","Slurpuff"],["好啦魷","Inkay"],["烏賊王","Malamar"],["龜腳腳","Binacle"],["龜足巨鎧","Barbaracle"],["垃垃藻","Skrelp"],["毒藻龍","Dragalge"],["鐵臂槍蝦","Clauncher"],["鋼炮臂蝦","Clawitzer"],["傘電蜥","Helioptile"],["光電傘蜥","Heliolisk"],["寶寶暴龍","Tyrunt"],["怪顎龍","Tyrantrum"],["冰雪龍","Amaura"],["冰雪巨龍","Aurorus"],["仙子伊布","Sylveon"],["摔角鷹人","Hawlucha"],["咚咚鼠","Dedenne"],["小碎鑽","Carbink"],["黏黏寶","Goomy"],["黏美兒","Sliggoo"],["黏美龍","Goodra"],["鑰圈兒","Klefki"],["小木靈","Phantump"],["朽木妖","Trevenant"],["南瓜精","Pumpkaboo"],["南瓜怪人","Gourgeist"],["冰寶","Bergmite"],["冰岩怪","Avalugg"],["嗡蝠","Noibat"],["音波龍","Noivern"],["哲爾尼亞斯","Xerneas"],["伊裴爾塔爾","Yveltal"],["基格爾德","Zygarde"],["蒂安希","Diancie"],["胡帕","Hoopa"],["波爾凱尼恩","Volcanion"],["木木梟","Rowlet"],["投羽梟","Dartrix"],["狙射樹梟","Decidueye"],["火斑喵","Litten"],["炎熱喵","Torracat"],["熾焰咆哮虎","Incineroar"],["球球海獅","Popplio"],["花漾海獅","Brionne"],["西獅海壬","Primarina"],["小篤兒","Pikipek"],["喇叭啄鳥","Trumbeak"],["銃嘴大鳥","Toucannon"],["貓鼬少","Yungoos"],["貓鼬探長","Gumshoos"],["強顎雞母蟲","Grubbin"],["蟲電寶","Charjabug"],["鍬農炮蟲","Vikavolt"],["好勝蟹","Crabrawler"],["好勝毛蟹","Crabominable"],["花舞鳥","Oricorio"],["萌虻","Cutiefly"],["蝶結萌虻","Ribombee"],["岩狗狗","Rockruff"],["鬃岩狼人","Lycanroc"],["弱丁魚","Wishiwashi"],["好壞星","Mareanie"],["超壞星","Toxapex"],["泥驢仔","Mudbray"],["重泥挽馬","Mudsdale"],["滴蛛","Dewpider"],["滴蛛霸","Araquanid"],["偽螳草","Fomantis"],["蘭螳花","Lurantis"],["睡睡菇","Morelull"],["燈罩夜菇","Shiinotic"],["夜盜火蜥","Salandit"],["焰后蜥","Salazzle"],["童偶熊","Stufful"],["穿著熊","Bewear"],["甜竹竹","Bounsweet"],["甜舞妮","Steenee"],["甜冷美后","Tsareena"],["花療環環","Comfey"],["智揮猩","Oranguru"],["投擲猴","Passimian"],["膽小蟲","Wimpod"],["具甲武者","Golisopod"],["沙丘娃","Sandygast"],["噬沙堡爺","Palossand"],["拳海參","Pyukumuku"],["屬性：空","Type: Null"],["銀伴戰獸","Silvally"],["小隕星","Minior"],["樹枕尾熊","Komala"],["爆焰龜獸","Turtonator"],["托戈德瑪爾","Togedemaru"],["謎擬Ｑ","Mimikyu"],["磨牙彩皮魚","Bruxish"],["老翁龍","Drampa"],["破破舵輪","Dhelmise"],["心鱗寶","Jangmo-o"],["鱗甲龍","Hakamo-o"],["杖尾鱗甲龍","Kommo-o"],["卡璞・鳴鳴","Tapu Koko"],["卡璞・蝶蝶","Tapu Lele"],["卡璞・哞哞","Tapu Bulu"],["卡璞・鰭鰭","Tapu Fini"],["科斯莫古","Cosmog"],["科斯莫姆","Cosmoem"],["索爾迦雷歐","Solgaleo"],["露奈雅拉","Lunala"],["虛吾伊德","Nihilego"],["爆肌蚊","Buzzwole"],["費洛美螂","Pheromosa"],["電束木","Xurkitree"],["鐵火輝夜","Celesteela"],["紙御劍","Kartana"],["惡食大王","Guzzlord"],["奈克洛茲瑪","Necrozma"],["瑪機雅娜","Magearna"],["瑪夏多","Marshadow"],["毒貝比","Poipole"],["四顎針龍","Naganadel"],["壘磊石","Stakataka"],["砰頭小丑","Blacephalon"],["捷拉奧拉","Zeraora"],["美錄坦","Meltan"],["美錄梅塔","Melmetal"],["敲音猴","Grookey"],["啪咚猴","Thwackey"],["轟擂金剛猩","Rillaboom"],["炎兔兒","Scorbunny"],["騰蹴小將","Raboot"],["閃焰王牌","Cinderace"],["淚眼蜥","Sobble"],["變澀蜥","Drizzile"],["千面避役","Inteleon"],["貪心栗鼠","Skwovet"],["藏飽栗鼠","Greedent"],["稚山雀","Rookidee"],["藍鴉","Corvisquire"],["鋼鎧鴉","Corviknight"],["索偵蟲","Blipbug"],["天罩蟲","Dottler"],["以歐路普","Orbeetle"],["偷兒狐","Nickit"],["狐大盜","Thievul"],["幼棉棉","Gossifleur"],["白蓬蓬","Eldegoss"],["毛辮羊","Wooloo"],["毛毛角羊","Dubwool"],["咬咬龜","Chewtle"],["暴噬龜","Drednaw"],["來電汪","Yamper"],["逐電犬","Boltund"],["小炭仔","Rolycoly"],["大炭車","Carkol"],["巨炭山","Coalossal"],["啃果蟲","Applin"],["蘋裹龍","Flapple"],["豐蜜龍","Appletun"],["沙包蛇","Silicobra"],["沙螺蟒","Sandaconda"],["古月鳥","Cramorant"],["刺梭魚","Arrokuda"],["戽斗尖梭","Barraskewda"],["毒電嬰","Toxel"],["顫弦蠑螈","Toxtricity"],["燒火蚣","Sizzlipede"],["焚焰蚣","Centiskorch"],["拳拳蛸","Clobbopus"],["八爪武師","Grapploct"],["來悲茶","Sinistea"],["怖思壺","Polteageist"],["迷布莉姆","Hatenna"],["提布莉姆","Hattrem"],["布莉姆溫","Hatterene"],["搗蛋小妖","Impidimp"],["詐唬魔","Morgrem"],["長毛巨魔","Grimmsnarl"],["堵攔熊","Obstagoon"],["喵頭目","Perrserker"],["魔靈珊瑚","Cursola"],["蔥遊兵","Sirfetch’d"],["踏冰人偶","Mr. Rime"],["死神板","Runerigus"],["小仙奶","Milcery"],["霜奶仙","Alcremie"],["列陣兵","Falinks"],["啪嚓海膽","Pincurchin"],["雪吞蟲","Snom"],["雪絨蛾","Frosmoth"],["巨石丁","Stonjourner"],["冰砌鵝","Eiscue"],["愛管侍","Indeedee"],["莫魯貝可","Morpeko"],["銅象","Cufant"],["大王銅象","Copperajah"],["雷鳥龍","Dracozolt"],["雷鳥海獸","Arctozolt"],["鰓魚龍","Dracovish"],["鰓魚海獸","Arctovish"],["鋁鋼龍","Duraludon"],["多龍梅西亞","Dreepy"],["多龍奇","Drakloak"],["多龍巴魯托","Dragapult"],["蒼響","Zacian"],["藏瑪然特","Zamazenta"],["無極汰那","Eternatus"],["熊徒弟","Kubfu"],["武道熊師","Urshifu"],["薩戮德","Zarude"],["雷吉艾勒奇","Regieleki"],["雷吉鐸拉戈","Regidrago"],["雪暴馬","Glastrier"],["靈幽馬","Spectrier"],["蕾冠王","Calyrex"],["詭角鹿","Wyrdeer"],["劈斧螳螂","Kleavor"],["月月熊","Ursaluna"],["幽尾玄魚","Basculegion"],["大狃拉","Sneasler"],["萬針魚","Overqwil"],["眷戀雲","Enamorus"],["新葉喵","Sprigatito"],["蒂蕾喵","Floragato"],["魔幻假面喵","Meowscarada"],["呆火鱷","Fuecoco"],["炙燙鱷","Crocalor"],["骨紋巨聲鱷","Skeledirge"],["潤水鴨","Quaxly"],["湧躍鴨","Quaxwell"],["狂歡浪舞鴨","Quaquaval"],["愛吃豚","Lechonk"],["飄香豚","Oinkologne"],["團珠蛛","Tarountula"],["操陷蛛","Spidops"],["豆蟋蟀","Nymble"],["烈腿蝗","Lokix"],["布撥","Pawmi"],["布土撥","Pawmo"],["巴布土撥","Pawmot"],["一對鼠","Tandemaus"],["一家鼠","Maushold"],["狗仔包","Fidough"],["麻花犬","Dachsbun"],["迷你芙","Smoliv"],["奧利紐","Dolliv"],["奧利瓦","Arboliva"],["怒鸚哥","Squawkabilly"],["鹽石寶","Nacli"],["鹽石壘","Naclstack"],["鹽石巨靈","Garganacl"],["炭小侍","Charcadet"],["紅蓮鎧騎","Armarouge"],["蒼炎刃鬼","Ceruledge"],["光蚪仔","Tadbulb"],["電肚蛙","Bellibolt"],["電海燕","Wattrel"],["大電海燕","Kilowattrel"],["偶叫獒","Maschiff"],["獒教父","Mabosstiff"],["滋汁鼴","Shroodle"],["塗標客","Grafaiai"],["納噬草","Bramblin"],["怖納噬草","Brambleghast"],["原野水母","Toedscool"],["陸地水母","Toedscruel"],["毛崖蟹","Klawf"],["熱辣娃","Capsakid"],["狠辣椒","Scovillain"],["蟲滾泥","Rellor"],["蟲甲聖","Rabsca"],["飄飄雛","Flittle"],["超能豔鴕","Espathra"],["小鍛匠","Tinkatink"],["巧鍛匠","Tinkatuff"],["巨鍛匠","Tinkaton"],["海地鼠","Wiglett"],["三海地鼠","Wugtrio"],["下石鳥","Bombirdier"],["波普海豚","Finizen"],["海豚俠","Palafin"],["噗隆隆","Varoom"],["普隆隆姆","Revavroom"],["摩托蜥","Cyclizar"],["拖拖蚓","Orthworm"],["晶光芽","Glimmet"],["晶光花","Glimmora"],["墓仔狗","Greavard"],["墓揚犬","Houndstone"],["纏紅鶴","Flamigo"],["走鯨","Cetoddle"],["浩大鯨","Cetitan"],["輕身鱈","Veluza"],["吃吼霸","Dondozo"],["米立龍","Tatsugiri"],["棄世猴","Annihilape"],["土王","Clodsire"],["奇麒麟","Farigiraf"],["土龍節節","Dudunsparce"],["仆斬將軍","Kingambit"],["雄偉牙","Great Tusk"],["吼叫尾","Scream Tail"],["猛惡菇","Brute Bonnet"],["振翼髮","Flutter Mane"],["爬地翅","Slither Wing"],["沙鐵皮","Sandy Shocks"],["鐵轍跡","Iron Treads"],["鐵包袱","Iron Bundle"],["鐵臂膀","Iron Hands"],["鐵脖頸","Iron Jugulis"],["鐵毒蛾","Iron Moth"],["鐵荊棘","Iron Thorns"],["涼脊龍","Frigibax"],["凍脊龍","Arctibax"],["戟脊龍","Baxcalibur"],["索財靈","Gimmighoul"],["賽富豪","Gholdengo"],["古簡蝸","Wo-Chien"],["古劍豹","Chien-Pao"],["古鼎鹿","Ting-Lu"],["古玉魚","Chi-Yu"],["轟鳴月","Roaring Moon"],["鐵武者","Iron Valiant"],["故勒頓","Koraidon"],["密勒頓","Miraidon"],["波盪水","Walking Wake"],["鐵斑葉","Iron Leaves"],["裹蜜蟲","Dipplin"],["斯魔茶","Poltchageist"],["來悲粗茶","Sinistcha"],["夠讚狗","Okidogi"],["願增猿","Munkidori"],["吉雉雞","Fezandipiti"],["厄鬼椪","Ogerpon"],["鋁鋼橋龍","Archaludon"],["蜜集大蛇","Hydrapple"],["破空焰","Gouging Fire"],["猛雷鼓","Raging Bolt"],["鐵磐岩","Iron Boulder"],["鐵頭殼","Iron Crown"],["太樂巴戈斯","Terapagos"],["桃歹郎","Pecharunt"]];
 window.CAT=[{"c":"2","d":144,"k":"","f":""},{"c":"2","d":144,"k":"galar","f":"伽勒爾"},{"c":"2","d":145,"k":"","f":""},{"c":"2","d":145,"k":"galar","f":"伽勒爾"},{"c":"2","d":146,"k":"","f":""},{"c":"2","d":146,"k":"galar","f":"伽勒爾"},{"c":"1","d":150,"k":"","f":""},{"c":"1","d":150,"k":"armored","f":"鎧甲"},{"c":"2","d":243,"k":"","f":""},{"c":"2","d":244,"k":"","f":""},{"c":"2","d":245,"k":"","f":""},{"c":"1","d":249,"k":"","f":""},{"c":"1","d":250,"k":"","f":""},{"c":"2","d":377,"k":"","f":""},{"c":"2","d":378,"k":"","f":""},{"c":"2","d":379,"k":"","f":""},{"c":"2","d":380,"k":"","f":""},{"c":"2","d":381,"k":"","f":""},{"c":"1","d":382,"k":"","f":""},{"c":"1","d":383,"k":"","f":""},{"c":"1","d":384,"k":"","f":""},{"c":"2","d":480,"k":"","f":""},{"c":"2","d":481,"k":"","f":""},{"c":"2","d":482,"k":"","f":""},{"c":"1","d":483,"k":"","f":""},{"c":"1","d":483,"k":"origin","f":"起源形態"},{"c":"1","d":484,"k":"","f":""},{"c":"1","d":484,"k":"origin","f":"起源形態"},{"c":"2","d":485,"k":"","f":""},{"c":"2","d":486,"k":"","f":""},{"c":"1","d":487,"k":"altered","f":"別種形態"},{"c":"1","d":487,"k":"origin","f":"起源形態"},{"c":"2","d":488,"k":"","f":""},{"c":"2","d":638,"k":"","f":""},{"c":"2","d":639,"k":"","f":""},{"c":"2","d":640,"k":"","f":""},{"c":"2","d":641,"k":"incarnate","f":"化身形態"},{"c":"2","d":641,"k":"therian","f":"靈獸形態"},{"c":"2","d":642,"k":"incarnate","f":"化身形態"},{"c":"2","d":642,"k":"therian","f":"靈獸形態"},{"c":"1","d":643,"k":"","f":""},{"c":"1","d":644,"k":"","f":""},{"c":"2","d":645,"k":"incarnate","f":"化身形態"},{"c":"2","d":645,"k":"therian","f":"靈獸形態"},{"c":"1","d":646,"k":"","f":""},{"c":"1","d":646,"k":"black","f":"闇黑"},{"c":"1","d":646,"k":"white","f":"焰白"},{"c":"1","d":716,"k":"","f":""},{"c":"1","d":717,"k":"","f":""},{"c":"1","d":718,"k":"p50","f":"50%形態"},{"c":"1","d":718,"k":"p10","f":"10%形態"},{"c":"1","d":718,"k":"complete","f":"完全體形態"},{"c":"2","d":785,"k":"","f":""},{"c":"2","d":786,"k":"","f":""},{"c":"2","d":787,"k":"","f":""},{"c":"2","d":788,"k":"","f":""},{"c":"1","d":789,"k":"","f":""},{"c":"1","d":790,"k":"","f":""},{"c":"1","d":791,"k":"","f":""},{"c":"1","d":792,"k":"","f":""},{"c":"U","d":793,"k":"","f":""},{"c":"U","d":794,"k":"","f":""},{"c":"U","d":795,"k":"","f":""},{"c":"U","d":796,"k":"","f":""},{"c":"U","d":797,"k":"","f":""},{"c":"U","d":798,"k":"","f":""},{"c":"U","d":799,"k":"","f":""},{"c":"1","d":800,"k":"","f":""},{"c":"1","d":800,"k":"dusk","f":"黃昏之鬃"},{"c":"1","d":800,"k":"dawn","f":"拂曉之翼"},{"c":"1","d":800,"k":"ultra","f":"究極"},{"c":"U","d":803,"k":"","f":""},{"c":"U","d":804,"k":"","f":""},{"c":"U","d":805,"k":"","f":""},{"c":"U","d":806,"k":"","f":""},{"c":"1","d":888,"k":"","f":""},{"c":"1","d":888,"k":"crowned","f":"劍之王"},{"c":"1","d":889,"k":"","f":""},{"c":"1","d":889,"k":"crowned","f":"盾之王"},{"c":"1","d":890,"k":"","f":""},{"c":"2","d":891,"k":"","f":""},{"c":"2","d":892,"k":"single","f":"一擊流"},{"c":"2","d":892,"k":"rapid","f":"連擊流"},{"c":"2","d":894,"k":"","f":""},{"c":"2","d":895,"k":"","f":""},{"c":"2","d":896,"k":"","f":""},{"c":"2","d":897,"k":"","f":""},{"c":"1","d":898,"k":"","f":""},{"c":"1","d":898,"k":"ice","f":"騎白馬"},{"c":"1","d":898,"k":"shadow","f":"騎黑馬"},{"c":"2","d":905,"k":"incarnate","f":"化身形態"},{"c":"2","d":905,"k":"therian","f":"靈獸形態"},{"c":"2","d":1001,"k":"","f":""},{"c":"2","d":1002,"k":"","f":""},{"c":"2","d":1003,"k":"","f":""},{"c":"2","d":1004,"k":"","f":""},{"c":"1","d":1007,"k":"","f":""},{"c":"1","d":1008,"k":"","f":""},{"c":"2","d":1014,"k":"","f":""},{"c":"2","d":1015,"k":"","f":""},{"c":"2","d":1016,"k":"","f":""},{"c":"2","d":1017,"k":"teal","f":"碧草面具"},{"c":"2","d":1017,"k":"wellspring","f":"水井面具"},{"c":"2","d":1017,"k":"hearthflame","f":"火灶面具"},{"c":"2","d":1017,"k":"cornerstone","f":"礎石面具"},{"c":"1","d":1024,"k":"normal","f":"普通形態"},{"c":"1","d":1024,"k":"terastal","f":"太晶形態"},{"c":"1","d":1024,"k":"stellar","f":"星晶形態"},{"c":"G","d":3,"k":"","f":""},{"c":"G","d":3,"k":"gmax","f":"超極巨化"},{"c":"G","d":6,"k":"","f":""},{"c":"G","d":6,"k":"gmax","f":"超極巨化"},{"c":"G","d":9,"k":"","f":""},{"c":"G","d":9,"k":"gmax","f":"超極巨化"},{"c":"G","d":12,"k":"","f":""},{"c":"G","d":12,"k":"gmax","f":"超極巨化"},{"c":"G","d":25,"k":"","f":""},{"c":"G","d":25,"k":"gmax","f":"超極巨化"},{"c":"G","d":52,"k":"","f":""},{"c":"G","d":52,"k":"gmax","f":"超極巨化"},{"c":"G","d":68,"k":"","f":""},{"c":"G","d":68,"k":"gmax","f":"超極巨化"},{"c":"G","d":94,"k":"","f":""},{"c":"G","d":94,"k":"gmax","f":"超極巨化"},{"c":"G","d":99,"k":"","f":""},{"c":"G","d":99,"k":"gmax","f":"超極巨化"},{"c":"G","d":131,"k":"","f":""},{"c":"G","d":131,"k":"gmax","f":"超極巨化"},{"c":"G","d":143,"k":"","f":""},{"c":"G","d":143,"k":"gmax","f":"超極巨化"},{"c":"G","d":839,"k":"","f":""},{"c":"G","d":839,"k":"gmax","f":"超極巨化"},{"c":"G","d":812,"k":"","f":""},{"c":"G","d":812,"k":"gmax","f":"超極巨化"},{"c":"G","d":815,"k":"","f":""},{"c":"G","d":815,"k":"gmax","f":"超極巨化"},{"c":"G","d":818,"k":"","f":""},{"c":"G","d":818,"k":"gmax","f":"超極巨化"},{"c":"G","d":849,"k":"","f":""},{"c":"G","d":849,"k":"amped_gmax","f":"高調型態・超極巨化"},{"c":"G","d":849,"k":"lowkey_gmax","f":"低調型態・超極巨化"},{"c":"G","d":858,"k":"","f":""},{"c":"G","d":858,"k":"gmax","f":"超極巨化"},{"c":"G","d":884,"k":"","f":""},{"c":"G","d":884,"k":"gmax","f":"超極巨化"}];</script>
 <script>
@@ -473,7 +490,7 @@ function saveSettings(){
   if(!db){saveLocal();return}
   Promise.resolve(db.doc(base+'settings/main').set(state.settings)).catch(fail);
 }
-function setModeText(m){$('mode').textContent=m==='db'?'資料自動儲存在你的帳號，換裝置也看得到':'目前是本機儲存：資料只存在這個瀏覽器'}
+function setModeText(m){$('mode').textContent=m==='db'?'資料自動儲存在你的帳號，換裝置也看得到':m==='cloud'?'已登入 Google：資料自動同步到雲端，換裝置登入就看得到':'目前是本機儲存：資料只存在這個瀏覽器'}
 let tt;function toast(t){const el=$('toast');el.textContent=t;el.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>el.style.opacity=0,2600)}
 
 /* ---------- pokédex lookup + catalog ---------- */
@@ -1401,6 +1418,156 @@ function render(force){
 }
 document.addEventListener('focusout',()=>{if(pending)setTimeout(()=>{if(pending&&!$('shinyList').contains(document.activeElement)){pending=false;renderShiny()}},50)});
 
+/* ---------- cloud (Firebase, standalone build only) ---------- */
+function attachDb(d){
+  const us=[];
+  us.push(d.collection(base+'days').onSnapshot(snap=>{
+    const m={};snap.docs.forEach(s=>{const es=(s.data()||{}).entries;if(es&&es.length)m[s.id]=es.map(e=>Object.assign({},e))});
+    state.days=m;render(false);
+  },()=>toast('讀取行程失敗')));
+  us.push(d.collection(base+'shinies').onSnapshot(snap=>{
+    const m={};snap.docs.forEach(s=>{m[s.id]=norm(JSON.parse(JSON.stringify(s.data())))});
+    state.shinies=m;render(false);
+  },()=>toast('讀取亮晶晶紀錄失敗')));
+  us.push(d.doc(base+'settings/main').onSnapshot(s=>{
+    if(s.exists)Object.assign(state.settings,s.data());
+    applyTheme();render(false);
+  },()=>{}));
+  return us;
+}
+function replaceAll(o){
+  const days=o.days||{},shin=o.shinies||{};
+  const ids={d:Object.keys(state.days).concat(Object.keys(days)),s:Object.keys(state.shinies).concat(Object.keys(shin))};
+  state.days=days;state.shinies=shin;Object.values(state.shinies).forEach(norm);
+  Object.assign(state.settings,o.settings||{});
+  new Set(ids.d).forEach(saveDay);new Set(ids.s).forEach(saveShiny);saveSettings();
+  applyTheme();render(true);
+}
+window.shinyBackup={export:()=>JSON.stringify(state),import:replaceAll};
+
+const FBC=window.FIREBASE_CONFIG||null;
+const cloud={user:null,status:'idle',unsubs:[],fb:null,tok:0};
+function ask(title,lines,btns){
+  return new Promise(res=>{
+    const close=k=>{ov.remove();res(k)};
+    const ov=h('div',{class:'ovl',role:'dialog','aria-modal':'true'},
+      h('div',{class:'dlg'},h('h4',{text:title}),lines.map(t=>h('p',{text:t})),
+        btns.map(b=>h('button',{type:'button',class:'btn'+(b.gh?' gh':''),onclick:()=>close(b.k)},b.t))));
+    document.body.append(ov);
+  });
+}
+function renderCloud(){
+  const box=$('cloudBody');if(!box||!FBC)return;
+  $('cloudCard').hidden=false;
+  box.textContent='';
+  const u=cloud.user,st=cloud.status;
+  if(st==='loading'){box.append(h('p',{class:'hint',text:'正在連線到 Google 服務…'}));return}
+  if(st==='nosdk'){
+    box.append(h('p',{class:'hint',text:'連不上 Google 服務（可能沒有網路，或被擋住），目前使用本機儲存。'}),
+      h('button',{class:'btn',type:'button',style:'margin-top:8px',onclick:initCloud},'重新連線'));return;
+  }
+  if(!u){
+    box.append(h('button',{class:'btn',type:'button',id:'gLogin',onclick:cloudLogin},'用 Google 登入'),
+      h('p',{class:'hint',style:'margin-top:8px',text:'登入後，資料會自動存到你的 Google 帳號，換手機或電腦登入同一個帳號就能看到。不登入也能用，資料會存在這個瀏覽器。'}));
+    return;
+  }
+  box.append(h('p',{style:'margin:0 0 6px;font-size:14px',text:'已登入：'+(u.email||u.displayName||'')}),
+    h('p',{class:'hint',text:st==='ok'?'✅ 資料已自動同步到雲端。':st==='syncing'?'同步中…':'⚠️ 暫時連不上雲端，先用這個瀏覽器的資料。'}));
+  if(st==='error')box.append(h('button',{class:'btn',type:'button',style:'margin-top:8px',onclick:()=>goCloud(cloud.user)},'重新連線'));
+  box.append(h('button',{class:'btn gh',type:'button',style:'margin-top:8px',id:'gLogout',onclick:cloudLogout},'登出'),
+    h('p',{class:'hint',style:'margin-top:8px',text:'登出後會回到這個瀏覽器自己的資料，雲端的資料不會被刪掉。'}));
+}
+async function cloudLogin(){
+  const F=cloud.fb;if(!F)return;
+  try{await F.signInWithPopup(F.auth,new F.GoogleAuthProvider())}
+  catch(e){
+    const c=(e&&e.code)||'';
+    if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment'){try{await F.signInWithRedirect(F.auth,new F.GoogleAuthProvider());return}catch(e2){}}
+    if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request')return;
+    if(c==='auth/unauthorized-domain')toast('這個網址還沒加入 Firebase 的「已授權網域」');
+    else if(c==='auth/operation-not-allowed')toast('Firebase 還沒啟用 Google 登入');
+    else toast('登入失敗（'+(c||'未知錯誤')+'）');
+  }
+}
+function cloudLogout(){const F=cloud.fb;if(F)F.signOut(F.auth).catch(()=>toast('登出失敗'))}
+function goLocal(){
+  cloud.tok++;cloud.user=null;cloud.status='idle';
+  if(usingDb||db){
+    cloud.unsubs.forEach(u=>{try{u()}catch(e){}});cloud.unsubs=[];
+    db=null;usingDb=false;base='';
+    state.days={};state.shinies={};loadLocal();applyTheme();setModeText('local');render(true);
+  }
+  renderCloud();
+}
+async function goCloud(u){
+  const F=cloud.fb,tok=++cloud.tok;
+  cloud.user=u;cloud.status='syncing';renderCloud();
+  const root='users/'+u.uid+'/';
+  let sd,ss,st;
+  try{
+    [sd,ss,st]=await Promise.all([F.getDocsFromServer(F.collection(F.fs,root+'days')),F.getDocsFromServer(F.collection(F.fs,root+'shinies')),F.getDocFromServer(F.doc(F.fs,root+'settings/main'))]);
+  }catch(e){
+    if(tok!==cloud.tok)return;
+    cloud.status='error';renderCloud();
+    toast((e&&e.code==='permission-denied')?'沒有權限：請確認 Firestore 規則已發布':'連不上雲端，先用本機資料');return;
+  }
+  if(tok!==cloud.tok)return;
+  const cloudHas=sd.size>0||ss.size>0||st.exists();
+  const localHas=Object.keys(state.days).length>0||Object.keys(state.shinies).length>0;
+  let upload=false;
+  if(!usingDb&&localHas){
+    if(!cloudHas){
+      const k=await ask('上傳這個瀏覽器的資料？',['雲端目前是空的，這個瀏覽器裡已經有你的紀錄。','上傳後，之後換裝置登入就能看到。'],
+        [{k:'up',t:'上傳到雲端'},{k:'no',t:'不上傳，用空白開始',gh:true}]);
+      upload=k==='up';
+    }else{
+      const k=await ask('雲端已經有資料',['你的 Google 帳號裡已經有紀錄，這個瀏覽器裡也有另一份。','要用哪一份？'],
+        [{k:'cloud',t:'用雲端的資料（這個瀏覽器的先不動）'},{k:'local',t:'用這個瀏覽器的，覆蓋雲端',gh:true},{k:'out',t:'先不要登入',gh:true}]);
+      if(k==='out'){cloudLogout();return}
+      if(k==='local'){
+        const k2=await ask('確定要覆蓋雲端？',['雲端現有的資料會被這個瀏覽器的資料取代，無法復原。'],[{k:'y',t:'確定覆蓋'},{k:'n',t:'取消，改用雲端的',gh:true}]);
+        upload=k2==='y';
+      }
+    }
+    if(tok!==cloud.tok)return;
+  }
+  db=cloud.adapter;base=root;usingDb=true;
+  if(upload){
+    const old={days:sd.docs.map(d=>d.id),shinies:ss.docs.map(d=>d.id)};
+    const snapState=JSON.parse(JSON.stringify(state));
+    const ids={d:new Set(old.days.concat(Object.keys(snapState.days))),s:new Set(old.shinies.concat(Object.keys(snapState.shinies)))};
+    ids.d.forEach(saveDay);ids.s.forEach(saveShiny);saveSettings();
+  }
+  cloud.unsubs.forEach(x=>{try{x()}catch(e){}});
+  cloud.unsubs=attachDb(db);
+  setModeText('cloud');cloud.status='ok';renderCloud();
+  toast('已登入，資料會自動同步');
+}
+async function initCloud(){
+  if(!FBC)return;
+  cloud.status='loading';renderCloud();
+  try{
+    const V='10.14.1',B='https://www.gstatic.com/firebasejs/'+V+'/';
+    const [A,Au,Fs]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
+    const app=A.initializeApp(FBC);
+    let fs;
+    try{fs=Fs.initializeFirestore(app,{localCache:Fs.persistentLocalCache({tabManager:Fs.persistentMultipleTabManager()})})}catch(e){fs=Fs.getFirestore(app)}
+    const clean=o=>JSON.parse(JSON.stringify(o));
+    cloud.adapter={
+      doc:p=>({
+        set:o=>Fs.setDoc(Fs.doc(fs,p),clean(o)),
+        delete:()=>Fs.deleteDoc(Fs.doc(fs,p)),
+        onSnapshot:(ok,er)=>Fs.onSnapshot(Fs.doc(fs,p),s=>ok({exists:s.exists(),data:()=>s.data()}),er)
+      }),
+      collection:p=>({onSnapshot:(ok,er)=>Fs.onSnapshot(Fs.collection(fs,p),s=>ok({docs:s.docs.map(d=>({id:d.id,data:()=>d.data()}))}),er)})
+    };
+    cloud.fb={auth:Au.getAuth(app),fs,GoogleAuthProvider:Au.GoogleAuthProvider,signInWithPopup:Au.signInWithPopup,signInWithRedirect:Au.signInWithRedirect,signOut:Au.signOut,
+      collection:Fs.collection,doc:Fs.doc,getDocsFromServer:Fs.getDocsFromServer,getDocFromServer:Fs.getDocFromServer};
+    cloud.status='idle';renderCloud();
+    Au.onAuthStateChanged(cloud.fb.auth,u=>{if(u)goCloud(u);else goLocal()});
+  }catch(e){cloud.status='nosdk';renderCloud()}
+}
+
 /* ---------- boot ---------- */
 try{const t=localStorage.getItem('shiny-theme');if(t)state.settings.theme=t}catch(e){}
 applyTheme();
@@ -1409,30 +1576,18 @@ render(true);
   const timer=setTimeout(()=>{if(!usingDb){loadLocal();applyTheme();setModeText('local');render(true)}},10000);
   const local=()=>{clearTimeout(timer);loadLocal();applyTheme();setModeText('local');render(true)};
   try{
-    if(!window.claude||!window.claude.use){local();return}
+    if(!window.claude||!window.claude.use){local();initCloud();return}
     const [d,u,a]=await Promise.all([claude.use('db'),claude.use('user'),claude.use('assets').catch(()=>null)]);
     if(!d||!u){local();return}
     const id=await u.id();
     clearTimeout(timer);
     db=d;assets=a||null;base='data/users/'+id+'/lists/';usingDb=true;setModeText('db');
-    d.collection(base+'days').onSnapshot(snap=>{
-      const m={};snap.docs.forEach(s=>{const es=(s.data()||{}).entries;if(es&&es.length)m[s.id]=es.map(e=>Object.assign({},e))});
-      state.days=m;render(false);
-    },()=>toast('讀取行程失敗'));
-    d.collection(base+'shinies').onSnapshot(snap=>{
-      const m={};snap.docs.forEach(s=>{m[s.id]=norm(JSON.parse(JSON.stringify(s.data())))});
-      state.shinies=m;render(false);
-    },()=>toast('讀取亮晶晶紀錄失敗'));
-    d.doc(base+'settings/main').onSnapshot(s=>{
-      if(s.exists)Object.assign(state.settings,s.data());
-      applyTheme();render(false);
-    },()=>{});
+    attachDb(d);
   }catch(e){if(!usingDb)local()}
 })();
 })();
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
-<<script>
+<script>
 (function(){
   const LS='shiny-diary-v1',set=document.getElementById('view-set');if(!set)return;
   const box=document.createElement('div');box.className='box set';
@@ -1440,7 +1595,7 @@ render(true);
   set.append(box);
   const toast=t=>{const el=document.getElementById('toast');if(!el)return;el.textContent=t;el.style.opacity=1;setTimeout(()=>el.style.opacity=0,2600)};
   document.getElementById('bkOut').onclick=()=>{
-    let raw='';try{raw=localStorage.getItem(LS)||''}catch(e){}
+    let raw='';try{raw=window.shinyBackup?window.shinyBackup.export():(localStorage.getItem(LS)||'')}catch(e){}
     if(!raw){toast('目前還沒有資料可以備份');return}
     const a=document.createElement('a'),d=new Date(),p=n=>String(n).padStart(2,'0');
     a.href=URL.createObjectURL(new Blob([raw],{type:'application/json'}));
@@ -1450,7 +1605,7 @@ render(true);
   document.getElementById('bkIn').onclick=()=>document.getElementById('bkFile').click();
   document.getElementById('bkFile').onchange=async ev=>{
     const f=ev.target.files&&ev.target.files[0];if(!f)return;
-    try{const t=await f.text(),o=JSON.parse(t);if(!o||typeof o!=='object'||!o.days&&!o.shinies)throw 0;localStorage.setItem(LS,t);toast('已匯入，重新載入中…');setTimeout(()=>location.reload(),800)}
+    try{const t=await f.text(),o=JSON.parse(t);if(!o||typeof o!=='object'||!o.days&&!o.shinies)throw 0;if(window.shinyBackup){window.shinyBackup.import(o);toast('已匯入')}else{localStorage.setItem(LS,t);toast('已匯入，重新載入中…');setTimeout(()=>location.reload(),800)}}
     catch(e){toast('這個檔案不是正確的備份檔')}
   };
 })();
