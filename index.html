@@ -1952,10 +1952,26 @@ function viApply(){
 async function viRun(file){
   if(VI.busy)return;VI.busy=true;VI.res=null;$('viOut').textContent='';
   const url=URL.createObjectURL(file);
-  const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=url;
+  const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload='auto';
+  v.setAttribute('playsinline','');v.setAttribute('muted','');
+  v.style.cssText='position:fixed;left:0;top:0;width:2px;height:2px;opacity:0.01;pointer-events:none';
+  document.body.appendChild(v);v.src=url;try{v.load()}catch(e){}
   try{
     viMsg('讀取影片…',0);
-    await new Promise((res,rej)=>{v.onloadedmetadata=res;v.onerror=()=>rej(new Error('這個影片格式瀏覽器打不開'))});
+    await new Promise((res,rej)=>{
+      let done=false;const ok=()=>{if(!done&&v.readyState>=1){done=true;clearInterval(iv);res()}};
+      v.onloadedmetadata=ok;v.onloadeddata=ok;v.oncanplay=ok;
+      v.onerror=()=>{if(!done){done=true;clearInterval(iv);rej(new Error('這個影片格式瀏覽器打不開'))}};
+      const t0=Date.now();let kicked=false;
+      const iv=setInterval(()=>{
+        ok();if(done)return;
+        const sec=(Date.now()-t0)/1000;
+        if(sec>3&&!kicked){kicked=true;try{const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}
+        if(sec>45){done=true;clearInterval(iv);rej(new Error('手機一直讀不到這支影片（可能檔案太大或格式不支援），建議改用電腦開網頁上傳'))}
+        else viMsg('讀取影片…（已等 '+Math.floor(sec)+' 秒）',0);
+      },500);
+    });
+    try{v.pause();v.currentTime=0}catch(e){}
     if(!v.requestVideoFrameCallback)throw new Error('瀏覽器版本太舊，請改用最新版的 Chrome 或 Safari');
     const T=await viTrack(v);
     viMsg('整理每一排…',0);
@@ -1969,7 +1985,7 @@ async function viRun(file){
     VI.res={T:T,plan:plan,cells:cells,groups:gr.groups,sym:gr.sym};
     viMsg('分析完成',1);viRender();
   }catch(e){viMsg('分析失敗：'+(e&&e.message||e),0)}
-  URL.revokeObjectURL(url);VI.busy=false;
+  URL.revokeObjectURL(url);try{v.remove()}catch(e){}VI.busy=false;
 }
 $('viPick').onclick=()=>$('viFile').click();
 $('viFile').onchange=ev=>{const f=ev.target.files&&ev.target.files[0];ev.target.value='';if(f)viRun(f)};
