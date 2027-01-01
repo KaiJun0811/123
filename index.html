@@ -1850,10 +1850,10 @@ function viRender(){
   viRefs().forEach(r=>{if(!seen.has(r.name)){seen.add(r.name);dl.append(h('option',{value:r.name}))}});
   DEX.forEach(x=>{if(x&&!seen.has(x[0])){seen.add(x[0]);dl.append(h('option',{value:x[0]}))}});
   box.append(dl);
-  const lkn=Object.keys(lkLoad()).length;
+  const lkn=Object.keys(lkLoad()).length,lkm=Object.keys(lkLocal()).length;
   box.append(h('div',{class:'mrow',style:'margin:6px 0'},
-    h('span',{class:'hint',text:lkn?'已記住 '+lkn+' 種寶可夢的外觀，認得的會自動填好名字（請確認）。':'選過名字後按「寫入紀錄」，下次就會自動認得這些外觀。'}),
-    lkn?h('button',{class:'btn gh',type:'button',style:'margin-left:8px',onclick:()=>{const o=lkLocal();const bl=new Blob([JSON.stringify(o)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='外觀資料.json';a.click()}},'匯出外觀資料'):'',
+    h('span',{class:'hint',text:(lkn?'已記住 '+lkn+' 種寶可夢的外觀，認得的會自動填好名字（請確認）。':'選過名字後按「寫入紀錄」，下次就會自動認得這些外觀。')+(lkm?'　你在這個網址新教了 '+lkm+' 種，可匯出。':'　你在這個網址還沒教過新的（按「寫入紀錄」兩次才會記住）。')}),
+    lkm?h('button',{class:'btn gh',type:'button',style:'margin-left:8px',onclick:()=>{const o=lkLocal();const bl=new Blob([JSON.stringify(o)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='外觀資料.json';a.click()}},'匯出外觀資料'):'',
     lkn?h('button',{class:'btn gh',type:'button',style:'margin-left:8px',onclick:()=>confirmTwice('lkc','再按一次確認：清掉記住的外觀',()=>{lkSave({});toast('已清掉');viRender()})},'清掉記住的外觀'):''));
   box.append(h('div',{style:'margin:8px 0'},h('div',{id:'viSumT'}),h('p',{class:'hint',id:'viApplyHint',hidden:true})));
   R.groups.forEach((g,gi)=>{
@@ -1948,6 +1948,7 @@ function viApply(){
   fam.forEach(f=>{const x=ensure(f.r);setShared(x,{count:f.n,bc:f.b});n++});
   try{viLearn(VI.res.groups)}catch(e){}
   render(true);toast('已寫入 '+n+' 隻的紀錄，並記住外觀');
+  try{viRender()}catch(e){}
 }
 async function viRun(file){
   if(VI.busy)return;VI.busy=true;VI.res=null;$('viOut').textContent='';
